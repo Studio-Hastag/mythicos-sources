@@ -1,0 +1,39 @@
+#!/usr/bin/python3
+
+import os, sys
+import gettext
+from optparse import OptionParser
+
+gettext.install("mythicos-sources", "/usr/share/mythicos/locale")
+
+usage = "usage: %prog [options] repository"
+parser = OptionParser(usage=usage)
+parser.add_option("-y", "--yes", dest="forceYes", action="store_true",
+    help="force yes on all confirmation questions", default=False)
+parser.add_option("-r", "--remove", dest="remove", action="store_true",
+    help="Remove the specified repository", default=False)
+
+(options, args) = parser.parse_args()
+
+if os.geteuid() != 0:
+    print(_("Error: must run as root"))
+    sys.exit(1)
+
+if len(args) == 0:
+    print(_("Error: need a repository as argument"))
+    sys.exit(1)
+
+# Call mythicos-sources script with exec instead of system so that the exit status
+# is returned to the caller
+mythicos_sources = "/usr/lib/mythicos/mythicos-sources/mythicos-sources.py"
+
+yes_arg="-?"
+if options.forceYes:
+    yes_arg="-y"
+
+remove_arg="-?"
+if options.remove:
+    remove_arg="-r"
+
+os.execl(mythicos_sources, mythicos_sources, "add-apt-repository", yes_arg, remove_arg, args[0])
+

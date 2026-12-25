@@ -1,0 +1,45 @@
+Source: mythicos-sources
+Section: admin
+Priority: optional
+Maintainer: Studio Hastag <contact@hastag.fr>
+Build-Depends: debhelper-compat (= 13), python3, gettext
+Standards-Version: 4.7.0
+
+Package: mythicos-sources
+Architecture: all
+Depends: python3-apt,
+         python3-gi,
+         python3-gi-cairo,
+         python3-gnupg,
+         python3-pycurl,
+         python3-requests,
+         python3-repolib,
+         aptkit,
+         dirmngr,
+         gpg,
+         gpgconf,
+         pkexec,
+         python3-dbus,
+         gir1.2-gdkpixbuf-2.0,
+         gir1.2-glib-2.0,
+         gir1.2-gtk-4.0,
+         gir1.2-adw-1,
+         gir1.2-packagekitglib-1.0,
+         gir1.2-pango-1.0,
+         iso-flag-png,
+         lsb-release,
+         mythicos-common,
+         mythicos-info,
+         ${misc:Depends}
+Conflicts: mintsources,
+           software-properties-common,
+           software-properties-gtk
+Replaces: mintsources,
+          software-properties-common,
+          software-properties-gtk
+Provides: mintsources,
+          software-properties-common,
+          software-properties-gtk
+Description: MythicOS Software Sources configuration tool
+ Configure the sources for installable software and updates.
+

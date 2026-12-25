@@ -1,0 +1,9 @@
+#!/usr/bin/python3
+
+# The interface runs as the normal user; root is only used by the helper (pkexec)
+import os
+import sys
+
+PROGRAM = "/usr/lib/mythicos/mythicos-sources/mythicos-sources.py"
+
+os.execv(PROGRAM, [PROGRAM] + sys.argv[1:])

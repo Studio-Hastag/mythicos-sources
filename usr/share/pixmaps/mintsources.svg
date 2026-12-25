@@ -1,0 +1,27 @@
+
+<svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 48 48">
+  <rect width="48" height="48" rx="10" fill="#242424"/>
+
+  <!-- Paquet logiciel -->
+  <path d="M9 15 L24 8 L39 15 L39 34 L24 41 L9 34 Z"
+        fill="#eeeeee"/>
+
+  <path d="M9 15 L24 22 L39 15 L24 8 Z"
+        fill="#a5e6a1"/>
+
+  <path d="M24 22 V41"
+        stroke="#242424" stroke-width="1.5"/>
+
+  <!-- Symbole de téléchargement -->
+  <path d="M24 25 V34 M20 30 L24 34 L28 30"
+        fill="none" stroke="#38a169"
+        stroke-width="2.5"
+        stroke-linecap="round"
+        stroke-linejoin="round"/>
+
+  <!-- Accent Mint -->
+  <path d="M9 15 L24 22 L39 15"
+        fill="none" stroke="#38a169"
+        stroke-width="1.2"/>
+</svg>
+

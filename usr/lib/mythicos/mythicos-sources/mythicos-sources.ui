@@ -1,0 +1,677 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<interface>
+  <requires lib="gtk" version="4.0"/>
+  <requires lib="libadwaita" version="1.0"/>
+
+  <!-- Fenêtre : Paquets étrangers (Foreign packages) -->
+  <object class="AdwWindow" id="foreign_window">
+    <property name="title" translatable="yes">Foreign packages</property>
+    <property name="default-width">600</property>
+    <property name="default-height">400</property>
+    <property name="modal">True</property>
+    <property name="content">
+      <object class="AdwToolbarView">
+        <child type="top">
+          <object class="AdwHeaderBar"/>
+        </child>
+        <property name="content">
+          <object class="GtkStack" id="stack1">
+            <child>
+              <object class="GtkStackPage">
+                <property name="name">main_page</property>
+                <property name="child">
+                  <object class="GtkBox">
+                    <property name="margin-start">16</property>
+                    <property name="margin-end">16</property>
+                    <property name="margin-top">16</property>
+                    <property name="margin-bottom">16</property>
+                    <property name="orientation">vertical</property>
+                    <property name="spacing">12</property>
+                    <child>
+                      <object class="GtkBox">
+                        <property name="spacing">12</property>
+                        <child>
+                          <object class="GtkImage" id="image_ppa_logo1">
+                            <property name="icon-name">package-x-generic-symbolic</property>
+                            <property name="pixel-size">48</property>
+                          </object>
+                        </child>
+                        <child>
+                          <object class="GtkBox">
+                            <property name="valign">center</property>
+                            <property name="orientation">vertical</property>
+                            <property name="spacing">4</property>
+                            <child>
+                              <object class="GtkLabel" id="label_ppa_name1">
+                                <property name="label" translatable="yes">Foreign packages</property>
+                                <property name="xalign">0</property>
+                                <style>
+                                  <class name="title-2"/>
+                                </style>
+                              </object>
+                            </child>
+                            <child>
+                              <object class="GtkLabel" id="label_foreign_explanation">
+                                <property name="label" translatable="yes">The version of the following packages doesn't match the one from the repositories:</property>
+                                <property name="xalign">0</property>
+                                <property name="wrap">True</property>
+                                <style>
+                                  <class name="dim-label"/>
+                                </style>
+                              </object>
+                            </child>
+                          </object>
+                        </child>
+                      </object>
+                    </child>
+                    <child>
+                      <object class="GtkScrolledWindow">
+                        <property name="vexpand">True</property>
+                        <property name="has-frame">True</property>
+                        <child>
+                          <object class="GtkTreeView" id="treeview_foreign_pkgs">
+                            <child internal-child="selection">
+                              <object class="GtkTreeSelection"/>
+                            </child>
+                          </object>
+                        </child>
+                      </object>
+                    </child>
+                    <child>
+                      <object class="GtkBox">
+                        <property name="spacing">8</property>
+                        <property name="halign">end</property>
+                        <child>
+                          <object class="GtkButton" id="button_foreign_select">
+                            <property name="label" translatable="yes">Select All</property>
+                          </object>
+                        </child>
+                        <child>
+                          <object class="GtkButton" id="button_foreign_cancel">
+                            <property name="label" translatable="yes">Cancel</property>
+                          </object>
+                        </child>
+                        <child>
+                          <object class="GtkButton" id="button_foreign_action">
+                            <property name="label" translatable="yes">Downgrade</property>
+                            <style>
+                              <class name="destructive-action"/>
+                            </style>
+                          </object>
+                        </child>
+                      </object>
+                    </child>
+                  </object>
+                </property>
+              </object>
+            </child>
+            <child>
+              <object class="GtkStackPage">
+                <property name="name">vte</property>
+                <property name="child">
+                  <object class="GtkBox" id="box_vte">
+                    <property name="margin-start">16</property>
+                    <property name="margin-end">16</property>
+                    <property name="margin-top">16</property>
+                    <property name="margin-bottom">16</property>
+                    <property name="orientation">vertical</property>
+                    <property name="spacing">12</property>
+                    <child>
+                      <object class="GtkBox">
+                        <property name="spacing">12</property>
+                        <child>
+                          <object class="GtkImage" id="image_warning_logo">
+                            <property name="icon-name">dialog-warning-symbolic</property>
+                            <property name="pixel-size">48</property>
+                          </object>
+                        </child>
+                        <child>
+                          <object class="GtkBox">
+                            <property name="valign">center</property>
+                            <property name="orientation">vertical</property>
+                            <property name="spacing">4</property>
+                            <child>
+                              <object class="GtkLabel" id="label_foreign_warning">
+                                <property name="label" translatable="yes">Warning</property>
+                                <property name="xalign">0</property>
+                                <style>
+                                  <class name="title-2"/>
+                                </style>
+                              </object>
+                            </child>
+                            <child>
+                              <object class="GtkLabel" id="label_foreign_review">
+                                <property name="label" translatable="yes">Review the information below very carefully before validating the command.</property>
+                                <property name="xalign">0</property>
+                                <property name="wrap">True</property>
+                              </object>
+                            </child>
+                          </object>
+                        </child>
+                      </object>
+                    </child>
+                  </object>
+                </property>
+              </object>
+            </child>
+            <child>
+              <object class="GtkStackPage">
+                <property name="name">spin_page</property>
+                <property name="child">
+                  <object class="GtkBox">
+                    <property name="halign">center</property>
+                    <property name="valign">center</property>
+                    <child>
+                      <object class="GtkSpinner" id="spinner">
+                        <property name="width-request">32</property>
+                        <property name="height-request">32</property>
+                        <property name="spinning">True</property>
+                      </object>
+                    </child>
+                  </object>
+                </property>
+              </object>
+            </child>
+          </object>
+        </property>
+      </object>
+    </property>
+  </object>
+
+  <!-- Fenêtre principale : MythicOS Sources -->
+  <object class="AdwApplicationWindow" id="main_window">
+    <property name="title" translatable="yes">Software Sources</property>
+    <property name="default-width">820</property>
+    <property name="default-height">540</property>
+    <property name="content">
+      <object class="AdwToolbarView">
+        <child type="top">
+          <object class="AdwHeaderBar" id="headerbar">
+            <property name="title-widget">
+              <object class="AdwWindowTitle">
+                <property name="title" translatable="yes">Software Sources</property>
+              </object>
+            </property>
+          </object>
+        </child>
+        <property name="content">
+          <object class="GtkBox">
+            <property name="orientation">horizontal</property>
+            <child>
+              <object class="GtkStackSidebar">
+                <property name="stack">main_stack</property>
+                <property name="width-request">210</property>
+              </object>
+            </child>
+            <child>
+              <object class="GtkSeparator">
+                <property name="orientation">vertical</property>
+              </object>
+            </child>
+            <child>
+              <object class="GtkBox">
+                <property name="hexpand">True</property>
+                <property name="orientation">vertical</property>
+                <property name="margin-start">16</property>
+                <property name="margin-end">16</property>
+                <property name="margin-top">16</property>
+                <property name="margin-bottom">16</property>
+                <property name="spacing">12</property>
+                <child>
+                  <object class="GtkStack" id="main_stack">
+                    <property name="vexpand">True</property>
+                    <property name="transition-type">crossfade</property>
+
+                    <!-- Onglet 1 : Official Repositories -->
+                    <child>
+                      <object class="GtkStackPage">
+                        <property name="name">official_repositories</property>
+                        <property name="title" translatable="yes">Official Repositories</property>
+                        <property name="icon-name">package-x-generic-symbolic</property>
+                        <property name="child">
+                          <object class="GtkBox" id="official_repositories_page">
+                            <property name="orientation">vertical</property>
+                            <property name="spacing">18</property>
+                            <child>
+                              <object class="AdwPreferencesGroup" id="box_optional_components">
+                                <property name="title" translatable="yes">Optional Sources</property>
+                                <child>
+                                  <object class="AdwSwitchRow" id="source_code_switch">
+                                    <property name="title" translatable="yes">Source code repositories</property>
+                                  </object>
+                                </child>
+                                <child>
+                                  <object class="AdwSwitchRow" id="debug_symbol_switch">
+                                    <property name="title" translatable="yes">Debug symbols</property>
+                                  </object>
+                                </child>
+                              </object>
+                            </child>
+                            <child>
+                              <object class="GtkButton" id="revert_button">
+                                <property name="label" translatable="yes">Restore the default settings</property>
+                                <property name="halign">start</property>
+                              </object>
+                            </child>
+                          </object>
+                        </property>
+                      </object>
+                    </child>
+
+                    <!-- Onglet 2 : PPAs -->
+                    <child>
+                      <object class="GtkStackPage">
+                        <property name="name">ppas</property>
+                        <property name="title" translatable="yes">PPAs</property>
+                        <property name="icon-name">package-x-generic-symbolic</property>
+                        <property name="child">
+                          <object class="GtkScrolledWindow" id="ppas_page">
+                            <property name="hscrollbar-policy">never</property>
+                            <child>
+                              <object class="AdwClamp">
+                                <property name="maximum-size">720</property>
+                                <property name="tightening-threshold">560</property>
+                                <child>
+                                  <object class="AdwPreferencesGroup" id="group_ppa">
+                                    <property name="title" translatable="yes">PPAs</property>
+                                    <property name="margin-top">6</property>
+                                    <property name="margin-bottom">6</property>
+                                    <property name="header-suffix">
+                      <object class="GtkButton" id="button_ppa_add">
+                            <property name="valign">center</property>
+                            <property name="child">
+                              <object class="AdwButtonContent">
+                                <property name="icon-name">list-add-symbolic</property>
+                                <property name="label" translatable="yes">Add</property>
+                              </object>
+                            </property>
+                          </object>
+                                    </property>
+                                  </object>
+                                </child>
+                              </object>
+                            </child>
+                          </object>
+                        </property>
+                      </object>
+                    </child>
+
+                    <!-- Onglet 3 : Additional Repositories -->
+                    <child>
+                      <object class="GtkStackPage">
+                        <property name="name">additional_repositories</property>
+                        <property name="title" translatable="yes">Additional Repositories</property>
+                        <property name="icon-name">package-x-generic-symbolic</property>
+                        <property name="child">
+                          <object class="GtkScrolledWindow" id="additional_repositories_page">
+                            <property name="hscrollbar-policy">never</property>
+                            <child>
+                              <object class="AdwClamp">
+                                <property name="maximum-size">720</property>
+                                <property name="tightening-threshold">560</property>
+                                <child>
+                                  <object class="AdwPreferencesGroup" id="group_repository">
+                                    <property name="title" translatable="yes">Additional Repositories</property>
+                                    <property name="margin-top">6</property>
+                                    <property name="margin-bottom">6</property>
+                                    <property name="header-suffix">
+                      <object class="GtkButton" id="button_repository_add">
+                            <property name="valign">center</property>
+                            <property name="child">
+                              <object class="AdwButtonContent">
+                                <property name="icon-name">list-add-symbolic</property>
+                                <property name="label" translatable="yes">Add</property>
+                              </object>
+                            </property>
+                          </object>
+                                    </property>
+                                  </object>
+                                </child>
+                              </object>
+                            </child>
+                          </object>
+                        </property>
+                      </object>
+                    </child>
+
+                    <!-- Onglet 4 : Authentication Keys -->
+                    <child>
+                      <object class="GtkStackPage">
+                        <property name="name">authentication_keys</property>
+                        <property name="title" translatable="yes">Authentication Keys</property>
+                        <property name="icon-name">dialog-password-symbolic</property>
+                        <property name="child">
+                          <object class="GtkScrolledWindow" id="authentication_keys_page">
+                            <property name="hscrollbar-policy">never</property>
+                            <child>
+                              <object class="AdwClamp">
+                                <property name="maximum-size">720</property>
+                                <property name="tightening-threshold">560</property>
+                                <child>
+                                  <object class="AdwPreferencesGroup" id="group_keys">
+                                    <property name="title" translatable="yes">Authentication Keys</property>
+                                    <property name="margin-top">6</property>
+                                    <property name="margin-bottom">6</property>
+                                    <property name="header-suffix">
+                          <object class="GtkBox">
+                            <property name="spacing">6</property>
+                            <child>
+                              <object class="GtkButton" id="button_keys_add">
+                                <property name="valign">center</property>
+                                <property name="child">
+                                  <object class="AdwButtonContent">
+                                    <property name="icon-name">document-open-symbolic</property>
+                                    <property name="label" translatable="yes">Import</property>
+                                  </object>
+                                </property>
+                              </object>
+                            </child>
+                            <child>
+                              <object class="GtkButton" id="button_keys_fetch">
+                                <property name="valign">center</property>
+                                <property name="child">
+                                  <object class="AdwButtonContent">
+                                    <property name="icon-name">folder-download-symbolic</property>
+                                    <property name="label" translatable="yes">Download</property>
+                                  </object>
+                                </property>
+                              </object>
+                            </child>
+                          </object>
+                                    </property>
+                                  </object>
+                                </child>
+                              </object>
+                            </child>
+                          </object>
+                        </property>
+                      </object>
+                    </child>
+
+                    <!-- Onglet 5 : Maintenance -->
+                    <child>
+                      <object class="GtkStackPage">
+                        <property name="name">maintenance</property>
+                        <property name="title" translatable="yes">Maintenance</property>
+                        <property name="icon-name">applications-system-symbolic</property>
+                        <property name="child">
+                          <object class="GtkScrolledWindow" id="maintenance_page">
+                            <property name="hscrollbar-policy">never</property>
+                            <child>
+                              <object class="AdwClamp">
+                                <property name="maximum-size">720</property>
+                                <property name="tightening-threshold">560</property>
+                                <child>
+                                  <object class="AdwPreferencesGroup">
+                                    <property name="margin-top">6</property>
+                                    <property name="margin-bottom">6</property>
+                                  <child>
+                                    <object class="AdwActionRow" id="button_mergelist">
+                                      <property name="title" translatable="yes">Fix MergeList problems</property>
+                                      <property name="activatable">True</property>
+                                      <child type="suffix">
+                                        <object class="GtkImage">
+                                          <property name="icon-name">go-next-symbolic</property>
+                                        </object>
+                                      </child>
+                                    </object>
+                                  </child>
+                                  <child>
+                                    <object class="AdwActionRow" id="button_purge">
+                                      <property name="title" translatable="yes">Purge residual configuration</property>
+                                      <property name="activatable">True</property>
+                                      <child type="suffix">
+                                        <object class="GtkImage">
+                                          <property name="icon-name">go-next-symbolic</property>
+                                        </object>
+                                      </child>
+                                    </object>
+                                  </child>
+                                  <child>
+                                    <object class="AdwActionRow" id="button_duplicates">
+                                      <property name="title" translatable="yes">Remove duplicate entries</property>
+                                      <property name="activatable">True</property>
+                                      <child type="suffix">
+                                        <object class="GtkImage">
+                                          <property name="icon-name">go-next-symbolic</property>
+                                        </object>
+                                      </child>
+                                    </object>
+                                  </child>
+                                  <child>
+                                    <object class="AdwActionRow" id="button_fix_missing_keys">
+                                      <property name="title" translatable="yes">Add missing keys</property>
+                                      <property name="activatable">True</property>
+                                      <child type="suffix">
+                                        <object class="GtkImage">
+                                          <property name="icon-name">go-next-symbolic</property>
+                                        </object>
+                                      </child>
+                                    </object>
+                                  </child>
+                                  <child>
+                                    <object class="AdwActionRow" id="button_remove_foreign">
+                                      <property name="title" translatable="yes">Remove foreign packages</property>
+                                      <property name="activatable">True</property>
+                                      <child type="suffix">
+                                        <object class="GtkImage">
+                                          <property name="icon-name">go-next-symbolic</property>
+                                        </object>
+                                      </child>
+                                    </object>
+                                  </child>
+                                  <child>
+                                    <object class="AdwActionRow" id="button_downgrade_foreign">
+                                      <property name="title" translatable="yes">Downgrade foreign packages</property>
+                                      <property name="activatable">True</property>
+                                      <child type="suffix">
+                                        <object class="GtkImage">
+                                          <property name="icon-name">go-next-symbolic</property>
+                                        </object>
+                                      </child>
+                                    </object>
+                                  </child>
+                                  </object>
+                                </child>
+                              </object>
+                            </child>
+                          </object>
+                        </property>
+                      </object>
+                    </child>
+
+                  </object>
+                </child>
+
+                <!-- Barre d'état inférieure (status_stack) -->
+                <child>
+                  <object class="GtkStack" id="status_stack">
+                    <property name="vhomogeneous">False</property>
+                    <child>
+                      <object class="GtkStackPage">
+                        <property name="name">page_update</property>
+                        <property name="child">
+                          <object class="GtkBox" id="page_update">
+                            <property name="spacing">12</property>
+                            <property name="halign">end</property>
+                            <child>
+                              <object class="GtkButton" id="reload_button">
+                                <style>
+                                  <class name="suggested-action"/>
+                                </style>
+                                <child>
+                                  <object class="GtkBox">
+                                    <property name="spacing">6</property>
+                                    <child>
+                                      <object class="GtkImage">
+                                        <property name="icon-name">view-refresh-symbolic</property>
+                                      </object>
+                                    </child>
+                                    <child>
+                                      <object class="GtkLabel">
+                                        <property name="label" translatable="yes">Click here to update the APT cache</property>
+                                      </object>
+                                    </child>
+                                  </object>
+                                </child>
+                              </object>
+                            </child>
+                          </object>
+                        </property>
+                      </object>
+                    </child>
+                    <child>
+                      <object class="GtkStackPage">
+                        <property name="name">page_progress</property>
+                        <property name="child">
+                          <object class="GtkProgressBar" id="progressbar">
+                            <property name="text" translatable="yes">Updating cache...</property>
+                            <property name="show-text">True</property>
+                          </object>
+                        </property>
+                      </object>
+                    </child>
+                    <child>
+                      <object class="GtkStackPage">
+                        <property name="name">page_error</property>
+                        <property name="child">
+                          <object class="GtkBox" id="page_error">
+                            <property name="halign">center</property>
+                            <property name="spacing">12</property>
+                            <child>
+                              <object class="GtkImage">
+                                <property name="icon-name">dialog-error-symbolic</property>
+                                <property name="pixel-size">32</property>
+                              </object>
+                            </child>
+                            <child>
+                              <object class="GtkBox">
+                                <property name="orientation">vertical</property>
+                                <property name="spacing">4</property>
+                                <child>
+                                  <object class="GtkLabel">
+                                    <property name="label" translatable="yes">Error</property>
+                                    <property name="xalign">0</property>
+                                    <style>
+                                      <class name="heading"/>
+                                    </style>
+                                  </object>
+                                </child>
+                                <child>
+                                  <object class="GtkLabel" id="error_label">
+                                    <property name="wrap">True</property>
+                                    <property name="selectable">True</property>
+                                    <property name="xalign">0</property>
+                                  </object>
+                                </child>
+                              </object>
+                            </child>
+                          </object>
+                        </property>
+                      </object>
+                    </child>
+                  </object>
+                </child>
+
+              </object>
+            </child>
+          </object>
+        </property>
+      </object>
+    </property>
+  </object>
+
+  <!-- Dialogue de sélection de miroir -->
+  <object class="AdwWindow" id="ppa_window">
+    <property name="title" translatable="yes">PPA Packages</property>
+    <property name="default-width">700</property>
+    <property name="default-height">500</property>
+    <property name="modal">True</property>
+    <property name="content">
+      <object class="AdwToolbarView">
+        <child type="top">
+          <object class="AdwHeaderBar"/>
+        </child>
+        <property name="content">
+          <object class="GtkBox">
+            <property name="margin-start">16</property>
+            <property name="margin-end">16</property>
+            <property name="margin-top">16</property>
+            <property name="margin-bottom">16</property>
+            <property name="orientation">vertical</property>
+            <property name="spacing">12</property>
+            <child>
+              <object class="GtkBox">
+                <property name="spacing">12</property>
+                <child>
+                  <object class="GtkImage" id="image_ppa_logo">
+                    <property name="icon-name">package-x-generic-symbolic</property>
+                    <property name="pixel-size">48</property>
+                  </object>
+                </child>
+                <child>
+                  <object class="GtkBox">
+                    <property name="valign">center</property>
+                    <property name="orientation">vertical</property>
+                    <property name="spacing">4</property>
+                    <child>
+                      <object class="GtkLabel" id="label_ppa_name">
+                        <property name="xalign">0</property>
+                        <style>
+                          <class name="title-2"/>
+                        </style>
+                      </object>
+                    </child>
+                    <child>
+                      <object class="GtkLabel" id="label_explanation">
+                        <property name="label" translatable="yes">This PPA provides the following packages. Please select the ones you want to install.</property>
+                        <property name="xalign">0</property>
+                        <property name="wrap">True</property>
+                        <style>
+                          <class name="dim-label"/>
+                        </style>
+                      </object>
+                    </child>
+                  </object>
+                </child>
+              </object>
+            </child>
+            <child>
+              <object class="GtkScrolledWindow">
+                <property name="vexpand">True</property>
+                <property name="has-frame">True</property>
+                <child>
+                  <object class="GtkTreeView" id="treeview_ppa_pkgs">
+                    <property name="headers-visible">False</property>
+                    <child internal-child="selection">
+                      <object class="GtkTreeSelection"/>
+                    </child>
+                  </object>
+                </child>
+              </object>
+            </child>
+            <child>
+              <object class="GtkBox">
+                <property name="spacing">8</property>
+                <property name="halign">end</property>
+                <child>
+                  <object class="GtkButton" id="button_cancel">
+                    <property name="label" translatable="yes">Cancel</property>
+                  </object>
+                </child>
+                <child>
+                  <object class="GtkButton" id="button_install">
+                    <property name="label" translatable="yes">Install</property>
+                    <style>
+                      <class name="suggested-action"/>
+                    </style>
+                  </object>
+                </child>
+              </object>
+            </child>
+          </object>
+        </property>
+      </object>
+    </property>
+  </object>
+</interface>

@@ -1,0 +1,504 @@
+# Bengali translation for mythicos-sources.
+# Copyright (C) 2026 Studio Hastag
+# This file is distributed under the same license as the mythicos-sources package.
+msgid ""
+msgstr ""
+"Project-Id-Version: mythicos-sources 1.0.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-25 12:16+0000\n"
+"PO-Revision-Date: 2026-12-19 21:53+0100\n"
+"Last-Translator: Studio Hastag <contact@hastag.fr>\n"
+"Language-Team: Bengali <contact@hastag.fr>\n"
+"Language: bn\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:85
+msgid "You are about to remove the following PPA:"
+msgstr "আপনি নিম্নলিখিত PPA সরাতে চলেছেন:"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:88
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:140
+#, python-format
+msgid " More info: %s"
+msgstr " আরও তথ্য: %s"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:92
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:144
+msgid "Press Enter to continue or Ctrl+C to cancel"
+msgstr "চালিয়ে যেতে Enter চাপুন অথবা বাতিল করতে Ctrl+C চাপুন"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:96
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:148
+msgid "Unable to prompt for response.  Please run with -y"
+msgstr "উত্তরের জন্য অনুরোধ করা যায়নি।  অনুগ্রহ করে -y দিয়ে চালান"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:100
+msgid "Cancelling..."
+msgstr "বাতিল করা হচ্ছে..."
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:103
+#, python-format
+msgid "Cannot get info about PPA: '%s'."
+msgstr "PPA '%s' সম্পর্কে তথ্য পাওয়া যায়নি।"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:109
+#, python-format
+msgid "failed to remove PPA: '%s'"
+msgstr "PPA '%s' সরাতে ব্যর্থ হয়েছে"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:116
+#, python-format
+msgid "failed to remove repository: '%s'"
+msgstr "রিপোজিটরি '%s' সরাতে ব্যর্থ হয়েছে"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:123
+msgid "Adding PPAs is not supported"
+msgstr "PPA যোগ করা সমর্থিত নয়"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:130
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:159
+#, python-format
+msgid "Cannot add PPA: '%s'."
+msgstr "PPA '%s' যোগ করা যায়নি।"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:134
+msgid "Adding private PPAs is not supported currently"
+msgstr "ব্যক্তিগত PPA যোগ করা বর্তমানে সমর্থিত নয়"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:137
+msgid "You are about to add the following PPA:"
+msgstr "আপনি নিম্নলিখিত PPA যোগ করতে চলেছেন:"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:154
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:1045
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:1116
+msgid "Could not retrieve this key from the key server."
+msgstr "কী সার্ভার থেকে এই কী আনা যায়নি।"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:165
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:1069
+msgid "Malformed input, repository not added."
+msgstr "ইনপুট ত্রুটিপূর্ণ, রিপোজিটরি যোগ করা হয়নি।"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:168
+msgid "Repository already exists."
+msgstr "রিপোজিটরি আগে থেকেই আছে।"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:288
+msgid "Connection timed out, check your connection or try again later."
+msgstr ""
+"সংযোগের সময়সীমা শেষ হয়েছে, আপনার সংযোগ পরীক্ষা করুন বা পরে আবার চেষ্টা করুন।"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:290
+msgid "Failed to establish a secure connection."
+msgstr "নিরাপদ সংযোগ স্থাপন করা যায়নি।"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:292
+#, python-format
+msgid "Failed to download the PPA: %s."
+msgstr "PPA ডাউনলোড করতে ব্যর্থ হয়েছে: %s।"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:301
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:305
+msgid "No supported PPA of this name was found."
+msgstr "এই নামের কোনো সমর্থিত PPA পাওয়া যায়নি।"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:313
+#, python-format
+msgid "This PPA does not support %s"
+msgstr "এই PPA %s সমর্থন করে না"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:381
+msgid ""
+"Unstable repositories publish packages which are not tested yet. Unless you "
+"are participating in beta-testing, you should not enable this repository. "
+"Are you sure you want to enable it?"
+msgstr ""
+"অস্থিতিশীল রিপোজিটরি এমন প্যাকেজ প্রকাশ করে যেগুলো এখনও পরীক্ষা করা হয়নি। আপনি "
+"বিটা-পরীক্ষায় অংশ না নিলে এই রিপোজিটরি সক্রিয় করা উচিত নয়। আপনি কি নিশ্চিতভাবে "
+"এটি সক্রিয় করতে চান?"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:536
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.ui:183
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.ui:192
+msgid "Software Sources"
+msgstr "সফটওয়্যারের উৎস"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:556
+msgid "Backported packages"
+msgstr "ব্যাকপোর্ট করা প্যাকেজ"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:558
+msgid "Unstable packages"
+msgstr "অস্থিতিশীল প্যাকেজ"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:658
+msgid "The change could not be applied."
+msgstr "পরিবর্তনটি প্রয়োগ করা যায়নি।"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:686
+msgid "Browse..."
+msgstr "ব্রাউজ করুন..."
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:690
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:729
+#: usr/lib/mythicos/mythicos-sources/foreign_packages.py:134
+msgid "Remove"
+msgstr "সরান"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:768
+msgid "There is no more residual configuration on the system."
+msgstr "সিস্টেমে আর কোনো অবশিষ্ট কনফিগারেশন নেই।"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:784
+msgid "The problem was fixed. Please reload the cache."
+msgstr "সমস্যাটি সমাধান করা হয়েছে। অনুগ্রহ করে ক্যাশ পুনরায় লোড করুন।"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:792
+msgid "Duplicate entries were removed. Please reload the cache."
+msgstr "পুনরাবৃত্ত এন্ট্রি সরানো হয়েছে। অনুগ্রহ করে ক্যাশ পুনরায় লোড করুন।"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:796
+msgid "No duplicate entries were found."
+msgstr "কোনো পুনরাবৃত্ত এন্ট্রি পাওয়া যায়নি।"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:805
+msgid ""
+"Error with your APT configuration, you may have to reload the cache first."
+msgstr ""
+"আপনার APT কনফিগারেশনে ত্রুটি আছে, আপনাকে হয়তো আগে ক্যাশ পুনরায় লোড করতে হবে।"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:920
+msgid "All missing keys were successfully added."
+msgstr "সব অনুপস্থিত কী সফলভাবে যোগ করা হয়েছে।"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:922
+msgid "Not all missing keys could be found."
+msgstr "সব অনুপস্থিত কী খুঁজে পাওয়া যায়নি।"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:925
+msgid "Keys were added for the following repositories:"
+msgstr "নিম্নলিখিত রিপোজিটরির জন্য কী যোগ করা হয়েছে:"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:929
+msgid "Keys are still missing for the following repositories:"
+msgstr "নিম্নলিখিত রিপোজিটরির জন্য এখনও কী অনুপস্থিত:"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:930
+msgid ""
+"Add the remaining missing key(s) manually or remove the corresponding "
+"repositories or PPAs."
+msgstr ""
+"বাকি অনুপস্থিত কী ম্যানুয়ালি যোগ করুন অথবা সংশ্লিষ্ট রিপোজিটরি বা PPA সরিয়ে ফেলুন।"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:938
+msgid "Please reload the cache."
+msgstr "অনুগ্রহ করে ক্যাশ পুনরায় লোড করুন।"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:943
+msgid "No missing keys were found."
+msgstr "কোনো অনুপস্থিত কী পাওয়া যায়নি।"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:989
+msgid "Open.."
+msgstr "খুলুন..."
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:992
+msgid "Key files"
+msgstr "কী ফাইল"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:997
+msgid "All files"
+msgstr "সব ফাইল"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:1028
+msgid "No key could be imported from this file."
+msgstr "এই ফাইল থেকে কোনো কী আমদানি করা যায়নি।"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:1040
+msgid ""
+"Please enter the fingerprint of the public key you want to download from "
+"keyserver.ubuntu.com:"
+msgstr ""
+"keyserver.ubuntu.com থেকে আপনি যে পাবলিক কী ডাউনলোড করতে চান তার ফিঙ্গারপ্রিন্ট "
+"লিখুন:"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:1050
+msgid "Are you sure you want to permanently remove the selected keys?"
+msgstr "আপনি কি নিশ্চিতভাবে নির্বাচিত কী স্থায়ীভাবে সরাতে চান?"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:1064
+msgid "Please enter the name of the repository you want to add:"
+msgstr "আপনি যে রিপোজিটরি যোগ করতে চান তার নাম লিখুন:"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:1077
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:1112
+msgid "This repository is already configured, you cannot add it a second time."
+msgstr ""
+"এই রিপোজিটরি আগে থেকেই কনফিগার করা আছে, আপনি এটি দ্বিতীয়বার যোগ করতে পারবেন "
+"না।"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:1088
+msgid "Please enter the name or the URL of the PPA you want to add:"
+msgstr "আপনি যে PPA যোগ করতে চান তার নাম বা URL লিখুন:"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:1097
+msgid "The name of the PPA you entered isn't formatted correctly."
+msgstr "আপনার লেখা PPA-এর নামটি সঠিকভাবে বিন্যস্ত নয়।"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:1130
+msgid "Are you sure you want to permanently remove the selected repositories?"
+msgstr "আপনি কি নিশ্চিতভাবে নির্বাচিত রিপোজিটরি স্থায়ীভাবে সরাতে চান?"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:1135
+msgid "Are you sure you want to permanently remove the selected PPAs?"
+msgstr "আপনি কি নিশ্চিতভাবে নির্বাচিত PPA স্থায়ীভাবে সরাতে চান?"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:1152
+msgid ""
+"The content of this PPA is not available. Please refresh the cache and try "
+"again."
+msgstr ""
+"এই PPA-এর বিষয়বস্তু পাওয়া যাচ্ছে না। অনুগ্রহ করে ক্যাশ রিফ্রেশ করে আবার চেষ্টা করুন।"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:1175
+msgid "Information"
+msgstr "তথ্য"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:1175
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:1180
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:1198
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:1212
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:1221
+#: usr/lib/mythicos/mythicos-sources/ppa_browser.py:165
+#: usr/lib/mythicos/mythicos-sources/foreign_packages.py:302
+msgid "OK"
+msgstr "ঠিক আছে"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:1178
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:1180
+msgid "Confirmation"
+msgstr "নিশ্চিতকরণ"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:1178
+msgid "No"
+msgstr "না"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:1178
+msgid "Yes"
+msgstr "হ্যাঁ"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:1180
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:1197
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:1220
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.ui:91
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.ui:659
+msgid "Cancel"
+msgstr "বাতিল"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:1212
+#: usr/lib/mythicos/mythicos-sources/ppa_browser.py:164
+#: usr/lib/mythicos/mythicos-sources/foreign_packages.py:301
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.ui:553
+msgid "Error"
+msgstr "ত্রুটি"
+
+#: usr/lib/mythicos/mythicos-sources/ppa_browser.py:61
+msgid "PPA"
+msgstr "PPA"
+
+#: usr/lib/mythicos/mythicos-sources/ppa_browser.py:100
+#, python-format
+msgid "version %s already installed"
+msgstr "সংস্করণ %s আগে থেকেই ইনস্টল করা আছে"
+
+#: usr/lib/mythicos/mythicos-sources/ppa_browser.py:103
+msgid "already installed"
+msgstr "আগে থেকেই ইনস্টল করা"
+
+#: usr/lib/mythicos/mythicos-sources/ppa_browser.py:135
+msgid "Installing packages..."
+msgstr "প্যাকেজ ইনস্টল করা হচ্ছে..."
+
+#: usr/lib/mythicos/mythicos-sources/foreign_packages.py:124
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.ui:8
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.ui:46
+msgid "Foreign packages"
+msgstr "বহিরাগত প্যাকেজ"
+
+#: usr/lib/mythicos/mythicos-sources/foreign_packages.py:131
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.ui:96
+msgid "Downgrade"
+msgstr "ডাউনগ্রেড"
+
+#: usr/lib/mythicos/mythicos-sources/foreign_packages.py:132
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.ui:55
+msgid ""
+"The version of the following packages doesn't match the one from the "
+"repositories:"
+msgstr "নিম্নলিখিত প্যাকেজগুলোর সংস্করণ রিপোজিটরির সংস্করণের সাথে মেলে না:"
+
+#: usr/lib/mythicos/mythicos-sources/foreign_packages.py:135
+msgid ""
+"The packages below are installed on your computer but not present in the "
+"repositories:"
+msgstr "নিচের প্যাকেজগুলো আপনার কম্পিউটারে ইনস্টল করা আছে কিন্তু রিপোজিটরিতে নেই:"
+
+#: usr/lib/mythicos/mythicos-sources/foreign_packages.py:140
+#: usr/lib/mythicos/mythicos-sources/foreign_packages.py:322
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.ui:86
+msgid "Select All"
+msgstr "সব নির্বাচন করুন"
+
+#: usr/lib/mythicos/mythicos-sources/foreign_packages.py:158
+msgid "Package"
+msgstr "প্যাকেজ"
+
+#: usr/lib/mythicos/mythicos-sources/foreign_packages.py:163
+msgid "Installed version"
+msgstr "ইনস্টল করা সংস্করণ"
+
+#: usr/lib/mythicos/mythicos-sources/foreign_packages.py:169
+msgid "Repository version"
+msgstr "রিপোজিটরির সংস্করণ"
+
+#: usr/lib/mythicos/mythicos-sources/foreign_packages.py:263
+msgid "Downgrading packages..."
+msgstr "প্যাকেজ ডাউনগ্রেড করা হচ্ছে..."
+
+#: usr/lib/mythicos/mythicos-sources/foreign_packages.py:263
+msgid "Removing packages..."
+msgstr "প্যাকেজ সরানো হচ্ছে..."
+
+#: usr/lib/mythicos/mythicos-sources/foreign_packages.py:325
+msgid "Clear"
+msgstr "মুছুন"
+
+#: usr/bin/add-apt-repository:19
+msgid "Error: must run as root"
+msgstr "ত্রুটি: root হিসেবে চালাতে হবে"
+
+#: usr/bin/add-apt-repository:23
+msgid "Error: need a repository as argument"
+msgstr "ত্রুটি: আর্গুমেন্ট হিসেবে একটি রিপোজিটরি প্রয়োজন"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.ui:135
+msgid "Warning"
+msgstr "সতর্কতা"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.ui:144
+msgid ""
+"Review the information below very carefully before validating the command."
+msgstr "কমান্ড নিশ্চিত করার আগে নিচের তথ্য খুব সতর্কভাবে পর্যালোচনা করুন।"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.ui:229
+msgid "Official Repositories"
+msgstr "অফিসিয়াল রিপোজিটরি"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.ui:237
+msgid "Optional Sources"
+msgstr "ঐচ্ছিক উৎস"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.ui:240
+msgid "Source code repositories"
+msgstr "সোর্স কোড রিপোজিটরি"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.ui:245
+msgid "Debug symbols"
+msgstr "ডিবাগ সিম্বল"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.ui:252
+msgid "Restore the default settings"
+msgstr "ডিফল্ট সেটিংস পুনরুদ্ধার করুন"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.ui:265
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.ui:276
+msgid "PPAs"
+msgstr "PPA"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.ui:285
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.ui:323
+msgid "Add"
+msgstr "যোগ করুন"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.ui:303
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.ui:314
+msgid "Additional Repositories"
+msgstr "অতিরিক্ত রিপোজিটরি"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.ui:341
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.ui:352
+msgid "Authentication Keys"
+msgstr "প্রমাণীকরণ কী"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.ui:364
+msgid "Import"
+msgstr "আমদানি করুন"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.ui:375
+msgid "Download"
+msgstr "ডাউনলোড করুন"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.ui:395
+msgid "Maintenance"
+msgstr "রক্ষণাবেক্ষণ"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.ui:410
+msgid "Fix MergeList problems"
+msgstr "MergeList-এর সমস্যা ঠিক করুন"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.ui:421
+msgid "Purge residual configuration"
+msgstr "অবশিষ্ট কনফিগারেশন পরিষ্কার করুন"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.ui:432
+msgid "Remove duplicate entries"
+msgstr "পুনরাবৃত্ত এন্ট্রি সরান"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.ui:443
+msgid "Add missing keys"
+msgstr "অনুপস্থিত কী যোগ করুন"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.ui:454
+msgid "Remove foreign packages"
+msgstr "বহিরাগত প্যাকেজ সরান"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.ui:465
+msgid "Downgrade foreign packages"
+msgstr "বহিরাগত প্যাকেজ ডাউনগ্রেড করুন"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.ui:512
+msgid "Click here to update the APT cache"
+msgstr "APT ক্যাশ হালনাগাদ করতে এখানে ক্লিক করুন"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.ui:528
+msgid "Updating cache..."
+msgstr "ক্যাশ হালনাগাদ করা হচ্ছে..."
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.ui:586
+msgid "PPA Packages"
+msgstr "PPA প্যাকেজ"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.ui:627
+msgid ""
+"This PPA provides the following packages. Please select the ones you want to "
+"install."
+msgstr ""
+"এই PPA নিম্নলিখিত প্যাকেজগুলো সরবরাহ করে। আপনি যেগুলো ইনস্টল করতে চান সেগুলো "
+"নির্বাচন করুন।"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.ui:664
+msgid "Install"
+msgstr "ইনস্টল করুন"
+
+#~ msgid "Enabled"
+#~ msgstr "সক্রিয়"
+
+#~ msgid "Repository"
+#~ msgstr "রিপোজিটরি"
+
+#~ msgid "Key"
+#~ msgstr "কী"

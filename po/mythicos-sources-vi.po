@@ -1,0 +1,502 @@
+# Vietnamese translation for mythicos-sources.
+# Copyright (C) 2026 Studio Hastag
+# This file is distributed under the same license as the mythicos-sources package.
+msgid ""
+msgstr ""
+"Project-Id-Version: mythicos-sources 1.0.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-25 12:16+0000\n"
+"PO-Revision-Date: 2026-12-19 21:53+0100\n"
+"Last-Translator: Studio Hastag <contact@hastag.fr>\n"
+"Language-Team: Vietnamese <contact@hastag.fr>\n"
+"Language: vi\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=1; plural=0;\n"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:85
+msgid "You are about to remove the following PPA:"
+msgstr "Bạn sắp gỡ bỏ PPA sau:"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:88
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:140
+#, python-format
+msgid " More info: %s"
+msgstr " Thông tin thêm: %s"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:92
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:144
+msgid "Press Enter to continue or Ctrl+C to cancel"
+msgstr "Nhấn Enter để tiếp tục hoặc Ctrl+C để hủy"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:96
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:148
+msgid "Unable to prompt for response.  Please run with -y"
+msgstr "Không thể yêu cầu phản hồi.  Vui lòng chạy với -y"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:100
+msgid "Cancelling..."
+msgstr "Đang hủy..."
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:103
+#, python-format
+msgid "Cannot get info about PPA: '%s'."
+msgstr "Không thể lấy thông tin về PPA: '%s'."
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:109
+#, python-format
+msgid "failed to remove PPA: '%s'"
+msgstr "gỡ bỏ PPA thất bại: '%s'"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:116
+#, python-format
+msgid "failed to remove repository: '%s'"
+msgstr "gỡ bỏ kho phần mềm thất bại: '%s'"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:123
+msgid "Adding PPAs is not supported"
+msgstr "Không hỗ trợ thêm PPA"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:130
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:159
+#, python-format
+msgid "Cannot add PPA: '%s'."
+msgstr "Không thể thêm PPA: '%s'."
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:134
+msgid "Adding private PPAs is not supported currently"
+msgstr "Hiện không hỗ trợ thêm PPA riêng tư"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:137
+msgid "You are about to add the following PPA:"
+msgstr "Bạn sắp thêm PPA sau:"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:154
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:1045
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:1116
+msgid "Could not retrieve this key from the key server."
+msgstr "Không thể lấy khóa này từ máy chủ khóa."
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:165
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:1069
+msgid "Malformed input, repository not added."
+msgstr "Dữ liệu nhập không hợp lệ, chưa thêm kho phần mềm."
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:168
+msgid "Repository already exists."
+msgstr "Kho phần mềm đã tồn tại."
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:288
+msgid "Connection timed out, check your connection or try again later."
+msgstr "Kết nối hết thời gian chờ, hãy kiểm tra kết nối hoặc thử lại sau."
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:290
+msgid "Failed to establish a secure connection."
+msgstr "Không thể thiết lập kết nối an toàn."
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:292
+#, python-format
+msgid "Failed to download the PPA: %s."
+msgstr "Tải xuống PPA thất bại: %s."
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:301
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:305
+msgid "No supported PPA of this name was found."
+msgstr "Không tìm thấy PPA được hỗ trợ có tên này."
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:313
+#, python-format
+msgid "This PPA does not support %s"
+msgstr "PPA này không hỗ trợ %s"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:381
+msgid ""
+"Unstable repositories publish packages which are not tested yet. Unless you "
+"are participating in beta-testing, you should not enable this repository. "
+"Are you sure you want to enable it?"
+msgstr ""
+"Các kho phần mềm không ổn định phát hành những gói chưa được kiểm thử. Trừ "
+"khi bạn đang tham gia kiểm thử beta, bạn không nên bật kho phần mềm này. Bạn "
+"có chắc chắn muốn bật nó không?"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:536
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.ui:183
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.ui:192
+msgid "Software Sources"
+msgstr "Nguồn Phần mềm"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:556
+msgid "Backported packages"
+msgstr "Gói backport"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:558
+msgid "Unstable packages"
+msgstr "Gói không ổn định"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:658
+msgid "The change could not be applied."
+msgstr "Không thể áp dụng thay đổi."
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:686
+msgid "Browse..."
+msgstr "Duyệt..."
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:690
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:729
+#: usr/lib/mythicos/mythicos-sources/foreign_packages.py:134
+msgid "Remove"
+msgstr "Gỡ bỏ"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:768
+msgid "There is no more residual configuration on the system."
+msgstr "Hệ thống không còn cấu hình dư thừa nào nữa."
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:784
+msgid "The problem was fixed. Please reload the cache."
+msgstr "Sự cố đã được khắc phục. Vui lòng tải lại bộ nhớ đệm."
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:792
+msgid "Duplicate entries were removed. Please reload the cache."
+msgstr "Các mục trùng lặp đã được gỡ bỏ. Vui lòng tải lại bộ nhớ đệm."
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:796
+msgid "No duplicate entries were found."
+msgstr "Không tìm thấy mục trùng lặp nào."
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:805
+msgid ""
+"Error with your APT configuration, you may have to reload the cache first."
+msgstr "Cấu hình APT của bạn có lỗi, có thể bạn cần tải lại bộ nhớ đệm trước."
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:920
+msgid "All missing keys were successfully added."
+msgstr "Đã thêm thành công tất cả các khóa còn thiếu."
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:922
+msgid "Not all missing keys could be found."
+msgstr "Không thể tìm thấy tất cả các khóa còn thiếu."
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:925
+msgid "Keys were added for the following repositories:"
+msgstr "Đã thêm khóa cho các kho phần mềm sau:"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:929
+msgid "Keys are still missing for the following repositories:"
+msgstr "Vẫn còn thiếu khóa cho các kho phần mềm sau:"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:930
+msgid ""
+"Add the remaining missing key(s) manually or remove the corresponding "
+"repositories or PPAs."
+msgstr ""
+"Hãy tự thêm các khóa còn thiếu hoặc gỡ bỏ các kho phần mềm hoặc PPA tương "
+"ứng."
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:938
+msgid "Please reload the cache."
+msgstr "Vui lòng tải lại bộ nhớ đệm."
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:943
+msgid "No missing keys were found."
+msgstr "Không tìm thấy khóa nào còn thiếu."
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:989
+msgid "Open.."
+msgstr "Mở..."
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:992
+msgid "Key files"
+msgstr "Tệp khóa"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:997
+msgid "All files"
+msgstr "Tất cả tệp"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:1028
+msgid "No key could be imported from this file."
+msgstr "Không thể nhập khóa nào từ tệp này."
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:1040
+msgid ""
+"Please enter the fingerprint of the public key you want to download from "
+"keyserver.ubuntu.com:"
+msgstr ""
+"Vui lòng nhập vân tay của khóa công khai mà bạn muốn tải xuống từ keyserver."
+"ubuntu.com:"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:1050
+msgid "Are you sure you want to permanently remove the selected keys?"
+msgstr "Bạn có chắc chắn muốn gỡ bỏ vĩnh viễn các khóa đã chọn không?"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:1064
+msgid "Please enter the name of the repository you want to add:"
+msgstr "Vui lòng nhập tên kho phần mềm mà bạn muốn thêm:"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:1077
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:1112
+msgid "This repository is already configured, you cannot add it a second time."
+msgstr "Kho phần mềm này đã được cấu hình, bạn không thể thêm lần thứ hai."
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:1088
+msgid "Please enter the name or the URL of the PPA you want to add:"
+msgstr "Vui lòng nhập tên hoặc URL của PPA mà bạn muốn thêm:"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:1097
+msgid "The name of the PPA you entered isn't formatted correctly."
+msgstr "Tên PPA bạn nhập không đúng định dạng."
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:1130
+msgid "Are you sure you want to permanently remove the selected repositories?"
+msgstr "Bạn có chắc chắn muốn gỡ bỏ vĩnh viễn các kho phần mềm đã chọn không?"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:1135
+msgid "Are you sure you want to permanently remove the selected PPAs?"
+msgstr "Bạn có chắc chắn muốn gỡ bỏ vĩnh viễn các PPA đã chọn không?"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:1152
+msgid ""
+"The content of this PPA is not available. Please refresh the cache and try "
+"again."
+msgstr ""
+"Nội dung của PPA này không khả dụng. Vui lòng làm mới bộ nhớ đệm và thử lại."
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:1175
+msgid "Information"
+msgstr "Thông tin"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:1175
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:1180
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:1198
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:1212
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:1221
+#: usr/lib/mythicos/mythicos-sources/ppa_browser.py:165
+#: usr/lib/mythicos/mythicos-sources/foreign_packages.py:302
+msgid "OK"
+msgstr "OK"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:1178
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:1180
+msgid "Confirmation"
+msgstr "Xác nhận"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:1178
+msgid "No"
+msgstr "Không"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:1178
+msgid "Yes"
+msgstr "Có"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:1180
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:1197
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:1220
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.ui:91
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.ui:659
+msgid "Cancel"
+msgstr "Hủy"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:1212
+#: usr/lib/mythicos/mythicos-sources/ppa_browser.py:164
+#: usr/lib/mythicos/mythicos-sources/foreign_packages.py:301
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.ui:553
+msgid "Error"
+msgstr "Lỗi"
+
+#: usr/lib/mythicos/mythicos-sources/ppa_browser.py:61
+msgid "PPA"
+msgstr "PPA"
+
+#: usr/lib/mythicos/mythicos-sources/ppa_browser.py:100
+#, python-format
+msgid "version %s already installed"
+msgstr "phiên bản %s đã được cài đặt"
+
+#: usr/lib/mythicos/mythicos-sources/ppa_browser.py:103
+msgid "already installed"
+msgstr "đã được cài đặt"
+
+#: usr/lib/mythicos/mythicos-sources/ppa_browser.py:135
+msgid "Installing packages..."
+msgstr "Đang cài đặt các gói..."
+
+#: usr/lib/mythicos/mythicos-sources/foreign_packages.py:124
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.ui:8
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.ui:46
+msgid "Foreign packages"
+msgstr "Gói ngoại lai"
+
+#: usr/lib/mythicos/mythicos-sources/foreign_packages.py:131
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.ui:96
+msgid "Downgrade"
+msgstr "Hạ cấp"
+
+#: usr/lib/mythicos/mythicos-sources/foreign_packages.py:132
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.ui:55
+msgid ""
+"The version of the following packages doesn't match the one from the "
+"repositories:"
+msgstr "Phiên bản của các gói sau không khớp với phiên bản trong kho phần mềm:"
+
+#: usr/lib/mythicos/mythicos-sources/foreign_packages.py:135
+msgid ""
+"The packages below are installed on your computer but not present in the "
+"repositories:"
+msgstr ""
+"Các gói dưới đây đã được cài đặt trên máy tính của bạn nhưng không có trong "
+"kho phần mềm:"
+
+#: usr/lib/mythicos/mythicos-sources/foreign_packages.py:140
+#: usr/lib/mythicos/mythicos-sources/foreign_packages.py:322
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.ui:86
+msgid "Select All"
+msgstr "Chọn tất cả"
+
+#: usr/lib/mythicos/mythicos-sources/foreign_packages.py:158
+msgid "Package"
+msgstr "Gói"
+
+#: usr/lib/mythicos/mythicos-sources/foreign_packages.py:163
+msgid "Installed version"
+msgstr "Phiên bản đã cài đặt"
+
+#: usr/lib/mythicos/mythicos-sources/foreign_packages.py:169
+msgid "Repository version"
+msgstr "Phiên bản trong kho"
+
+#: usr/lib/mythicos/mythicos-sources/foreign_packages.py:263
+msgid "Downgrading packages..."
+msgstr "Đang hạ cấp các gói..."
+
+#: usr/lib/mythicos/mythicos-sources/foreign_packages.py:263
+msgid "Removing packages..."
+msgstr "Đang gỡ bỏ các gói..."
+
+#: usr/lib/mythicos/mythicos-sources/foreign_packages.py:325
+msgid "Clear"
+msgstr "Xóa"
+
+#: usr/bin/add-apt-repository:19
+msgid "Error: must run as root"
+msgstr "Lỗi: phải chạy với quyền root"
+
+#: usr/bin/add-apt-repository:23
+msgid "Error: need a repository as argument"
+msgstr "Lỗi: cần một kho phần mềm làm đối số"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.ui:135
+msgid "Warning"
+msgstr "Cảnh báo"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.ui:144
+msgid ""
+"Review the information below very carefully before validating the command."
+msgstr "Hãy xem xét thật kỹ thông tin dưới đây trước khi xác nhận lệnh."
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.ui:229
+msgid "Official Repositories"
+msgstr "Kho phần mềm chính thức"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.ui:237
+msgid "Optional Sources"
+msgstr "Nguồn tùy chọn"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.ui:240
+msgid "Source code repositories"
+msgstr "Kho mã nguồn"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.ui:245
+msgid "Debug symbols"
+msgstr "Ký hiệu gỡ lỗi"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.ui:252
+msgid "Restore the default settings"
+msgstr "Khôi phục cài đặt mặc định"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.ui:265
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.ui:276
+msgid "PPAs"
+msgstr "PPA"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.ui:285
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.ui:323
+msgid "Add"
+msgstr "Thêm"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.ui:303
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.ui:314
+msgid "Additional Repositories"
+msgstr "Kho phần mềm bổ sung"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.ui:341
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.ui:352
+msgid "Authentication Keys"
+msgstr "Khóa xác thực"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.ui:364
+msgid "Import"
+msgstr "Nhập"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.ui:375
+msgid "Download"
+msgstr "Tải xuống"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.ui:395
+msgid "Maintenance"
+msgstr "Bảo trì"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.ui:410
+msgid "Fix MergeList problems"
+msgstr "Sửa lỗi MergeList"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.ui:421
+msgid "Purge residual configuration"
+msgstr "Dọn dẹp cấu hình dư thừa"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.ui:432
+msgid "Remove duplicate entries"
+msgstr "Gỡ bỏ các mục trùng lặp"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.ui:443
+msgid "Add missing keys"
+msgstr "Thêm các khóa còn thiếu"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.ui:454
+msgid "Remove foreign packages"
+msgstr "Gỡ bỏ các gói ngoại lai"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.ui:465
+msgid "Downgrade foreign packages"
+msgstr "Hạ cấp các gói ngoại lai"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.ui:512
+msgid "Click here to update the APT cache"
+msgstr "Nhấp vào đây để cập nhật bộ nhớ đệm APT"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.ui:528
+msgid "Updating cache..."
+msgstr "Đang cập nhật bộ nhớ đệm..."
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.ui:586
+msgid "PPA Packages"
+msgstr "Gói PPA"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.ui:627
+msgid ""
+"This PPA provides the following packages. Please select the ones you want to "
+"install."
+msgstr ""
+"PPA này cung cấp các gói sau. Vui lòng chọn những gói bạn muốn cài đặt."
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.ui:664
+msgid "Install"
+msgstr "Cài đặt"
+
+#~ msgid "Enabled"
+#~ msgstr "Đã bật"
+
+#~ msgid "Repository"
+#~ msgstr "Kho phần mềm"
+
+#~ msgid "Key"
+#~ msgstr "Khóa"

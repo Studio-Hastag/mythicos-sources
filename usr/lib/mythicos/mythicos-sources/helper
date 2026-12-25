@@ -1,0 +1,480 @@
+#!/usr/bin/python3 -I
+"""Privileged helper of mythicos-sources, run as root through pkexec.
+
+Usage: helper ACTION   (parameters are read as a JSON object on stdin)
+
+It only performs the actions listed in ACTIONS. It never runs a command chosen by
+the caller, never accepts a destination outside /etc/apt (or the APT lists) and
+never touches the network. The last line of stdout is a JSON object.
+"""
+import base64
+import configparser
+import contextlib
+import glob
+import json
+import os
+import re
+import subprocess
+import sys
+import tempfile
+
+SOURCES_DIR = "/etc/apt/sources.list.d"
+KEYRINGS_DIR = "/etc/apt/keyrings"
+TRUSTED_DIR = "/etc/apt/trusted.gpg.d"
+LISTS_DIR = "/var/lib/apt/lists"
+DATA_DIR = "/usr/share/mythicos/mythicos-sources"
+OFFICIAL_FILES = ["official-package-repositories",
+                  "official-source-repositories",
+                  "official-dbgsym-repositories"]
+MAX_INPUT = 4 * 1024 * 1024
+MAX_KEY = 1024 * 1024
+
+FILE_RE = re.compile(r"[A-Za-z0-9_][A-Za-z0-9_.-]*\.(sources|list)")
+KEY_FILE_RE = re.compile(r"[A-Za-z0-9_][A-Za-z0-9_.+-]*\.(gpg|asc|keyring)")
+PPA_PART_RE = re.compile(r"[A-Za-z0-9][A-Za-z0-9.+-]{0,99}")
+FINGERPRINT_RE = re.compile(r"[0-9A-F]{40}|[0-9A-F]{64}")
+LINE_RE = re.compile(r"(deb|deb-src)[ \t]+(?:\[([^\[\]]*)\][ \t]+)?"
+                     r"((?:https?|ftp|file):/[^\s\[\]\"'\\]+)[ \t]+"
+                     r"([A-Za-z0-9._/+~-]+)((?:[ \t]+[A-Za-z0-9._+~-]+)*)[ \t]*")
+
+
+class HelperError(Exception):
+    pass
+
+
+def require(condition, message):
+    if not condition:
+        raise HelperError(message)
+
+
+# ---------------------------------------------------------------- configuration
+
+def read_config():
+    codename = None
+    with open("/etc/os-release", encoding="utf-8") as f:
+        for line in f:
+            if line.startswith("VERSION_CODENAME="):
+                codename = line.strip().split("=", 1)[1].strip("\"'")
+    require(codename and re.fullmatch(r"[a-z0-9._-]+", codename), "Unknown OS codename")
+    config = configparser.RawConfigParser()
+    path = os.path.join(DATA_DIR, codename, "mythicos-sources.conf")
+    require(config.read(path), "Unsupported OS codename: %s" % codename)
+    return codename, config
+
+
+# ---------------------------------------------------------------- files
+
+def write_file(path, data):
+    """Atomically writes a world-readable root file."""
+    # The temporary name doesn't end in .list/.sources/.gpg, so APT ignores it
+    fd, tmp = tempfile.mkstemp(dir=os.path.dirname(path), prefix=".mythicos-", suffix=".tmp")
+    try:
+        with os.fdopen(fd, "wb") as f:
+            f.write(data)
+        os.chmod(tmp, 0o644)
+        os.replace(tmp, path)
+    finally:
+        if os.path.exists(tmp):
+            os.unlink(tmp)
+
+
+def remove_file(path):
+    with contextlib.suppress(FileNotFoundError):
+        os.unlink(path)
+
+
+# ---------------------------------------------------------------- repolib
+
+def load_repolib():
+    import repolib
+    # load_all_sources() may rewrite files on its own: only write what was asked
+    real_save = repolib.SourceFile.save
+    repolib.SourceFile.save = lambda self: None
+    try:
+        repolib.load_all_sources()
+    finally:
+        repolib.SourceFile.save = real_save
+    return repolib
+
+
+def find_source(params):
+    filename, ident = params.get("file"), params.get("ident")
+    require(isinstance(filename, str) and FILE_RE.fullmatch(filename), "Invalid file name")
+    require(isinstance(ident, str), "Invalid source identifier")
+    require(os.path.splitext(filename)[0] not in OFFICIAL_FILES, "Official repositories are protected")
+    repolib = load_repolib()
+    for source in repolib.sources.values():
+        if source.ident == ident and os.path.basename(str(source.file.path)) == filename:
+            return repolib, source
+    raise HelperError("Repository not found")
+
+
+def parse_line(line):
+    """Checks a one-line-style repository line given by the caller."""
+    require(isinstance(line, str) and len(line) <= 2048 and line.isprintable(), "Malformed repository")
+    match = LINE_RE.fullmatch(line.strip())
+    require(match, "Malformed repository")
+    for option in (match.group(2) or "").split():
+        name, _, value = option.partition("=")
+        if name == "signed-by":
+            require(os.path.dirname(value) in [KEYRINGS_DIR, TRUSTED_DIR, "/usr/share/keyrings"]
+                    and KEY_FILE_RE.fullmatch(os.path.basename(value)), "Invalid signed-by path")
+        else:
+            # trusted=yes and friends would disable signature checks
+            require(name in ["arch", "lang"] and re.fullmatch(r"[A-Za-z0-9_,-]+", value),
+                    "Repository option not allowed: %s" % name)
+    return line.strip()
+
+
+def add_source(name, line):
+    import repolib
+    new_file = repolib.SourceFile(name=name)
+    official = os.path.join(SOURCES_DIR, "official-package-repositories.sources")
+    legacy = os.path.join(SOURCES_DIR, name + ".list")
+    deb822 = os.path.join(SOURCES_DIR, name + ".sources")
+    # DEB822 if the official repositories are, unless the file already exists as a one-line-style one
+    if os.path.exists(deb822) or (os.path.exists(official) and not os.path.exists(legacy)):
+        new_file.format = repolib.SourceFormat.DEFAULT
+    else:
+        new_file.format = repolib.SourceFormat.LEGACY
+    source = repolib.Source()
+    source.load_from_data([line])
+    source.generate_default_ident()
+    source.generate_default_name()
+    source.enabled = True
+    # Sources sharing an identifier would get merged by repolib on the next load
+    idents = {s.ident for s in new_file.sources}
+    base, number = source.ident, 2
+    while source.ident in idents:
+        source.ident = "%s-%d" % (base, number)
+        number += 1
+    new_file.add_source(source)
+    new_file.save()
+
+
+# ---------------------------------------------------------------- keys
+
+@contextlib.contextmanager
+def gnupg_home():
+    with tempfile.TemporaryDirectory(prefix="mythicos-sources-") as home:
+        def gpg(*args, data=None):
+            return subprocess.run(["/usr/bin/gpg", "--homedir", home, "--batch", "--no-tty"] + list(args),
+                                  input=data, capture_output=True)
+        try:
+            yield gpg
+        finally:
+            subprocess.run(["/usr/bin/gpgconf", "--homedir", home, "--kill", "all"],
+                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+
+
+def primary_fingerprints(listing):
+    fingerprints, primary = [], False
+    for record in listing.decode(errors="replace").splitlines():
+        fields = record.split(":")
+        if fields[0] in ["pub", "sec"]:
+            primary = True
+        elif fields[0] in ["sub", "ssb"]:
+            primary = False
+        elif fields[0] == "fpr" and primary:
+            fingerprints.append(fields[9])
+            primary = False
+    return fingerprints
+
+
+def decode_key(encoded):
+    """Returns the bytes of a base64 encoded public key."""
+    require(isinstance(encoded, str), "Missing key")
+    data = base64.b64decode(encoded, validate=True)
+    require(0 < len(data) <= MAX_KEY, "Invalid key size")
+    return data
+
+
+def sanitize_key(encoded, armor=False):
+    """Re-exports the public keys of the given data. Returns (fingerprints, bytes)."""
+    with gnupg_home() as gpg:
+        gpg("--import", data=decode_key(encoded))
+        fingerprints = primary_fingerprints(gpg("--with-colons", "--fingerprint", "--list-keys").stdout)
+        require(fingerprints, "No public key found")
+        exported = gpg(*(["--armor"] if armor else []), "--export").stdout
+        require(exported, "Could not export the key")
+    return fingerprints, exported
+
+
+def system_fingerprints():
+    _, config = read_config()
+    return {re.sub(r"\s", "", config.get(s, "pub")).upper()
+            for s in config.sections() if s.startswith("key")}
+
+
+# ---------------------------------------------------------------- actions
+
+def action_official(params):
+    """Rewrites the official repositories from the templates of the distribution."""
+    components = params.get("components", [])
+    codename, config = read_config()
+    allowed = [config.get(s, "name") for s in config.sections() if s.startswith("optional_component")]
+    require(isinstance(components, list) and all(c in allowed for c in components), "Unknown component")
+    wanted = {
+        "official-package-repositories": True,
+        "official-source-repositories": params.get("source") is True,
+        "official-dbgsym-repositories": params.get("dbgsym") is True,
+    }
+    values = {
+        "$codename": config.get("general", "codename"),
+        "$basecodename": config.get("general", "base_codename"),
+        "$optionalcomponents": " ".join(components),
+        "$mirror": config.get("mirrors", "default"),
+        "$basemirror": config.get("mirrors", "base_default"),
+    }
+    # Read every template before touching anything
+    contents = {}
+    for name in [n for n in OFFICIAL_FILES if wanted[n]]:
+        for extension in ["sources", "list"]:
+            template = os.path.join(DATA_DIR, codename, "%s.%s" % (name, extension))
+            if os.path.exists(template):
+                with open(template, encoding="utf-8") as f:
+                    content = f.read()
+                for variable, value in values.items():
+                    content = content.replace(variable, value)
+                contents[name] = (extension, content)
+                break
+        require(name in contents, "Missing template for %s" % name)
+    for name in OFFICIAL_FILES:
+        keep = None
+        if name in contents:
+            keep, content = contents[name]
+            write_file(os.path.join(SOURCES_DIR, "%s.%s" % (name, keep)), content.encode())
+        for extension in ["sources", "list"]:
+            if extension != keep:
+                remove_file(os.path.join(SOURCES_DIR, "%s.%s" % (name, extension)))
+
+
+def action_set_enabled(params):
+    require(isinstance(params.get("enabled"), bool), "Invalid state")
+    _, source = find_source(params)
+    source.enabled = params["enabled"]
+    source.save()
+
+
+def action_remove_source(params):
+    repolib, source = find_source(params)
+    repo_file = source.file
+    path = str(repo_file.path)
+    signed_by = str(source.signed_by or "")
+    is_ppa = any(re.search(r"://ppa\.launchpad(content)?\.net/", uri) for uri in source.uris)
+    repo_file.remove_source(source.ident)
+    repo_file.save()
+    if not repo_file.sources:
+        remove_file(path)
+    # Remove the key of a PPA, unless another repository still uses it
+    if (is_ppa and os.path.dirname(signed_by) == KEYRINGS_DIR
+            and KEY_FILE_RE.fullmatch(os.path.basename(signed_by))):
+        load_repolib()
+        if not any(str(s.signed_by or "") == signed_by for s in repolib.sources.values()):
+            remove_file(signed_by)
+
+
+def action_add_repository(params):
+    add_source("additional-repositories", parse_line(params.get("line")))
+
+
+def ppa_paths(params):
+    codename, config = read_config()
+    owner, name = params.get("owner"), params.get("name")
+    for part in [owner, name]:
+        require(isinstance(part, str) and PPA_PART_RE.fullmatch(part), "Invalid PPA name")
+    base = config.get("general", "base_codename")
+    ppa_id = "-".join(re.sub("[^a-zA-Z0-9_-]", "_", p) for p in [owner, name]) + "-" + base
+    return config, base, ppa_id, os.path.join(KEYRINGS_DIR, ppa_id + ".gpg")
+
+
+def action_add_ppa(params):
+    config, base, ppa_id, key_path = ppa_paths(params)
+    require(config.get("general", "use_ppas") == "true", "PPAs are not supported")
+    fingerprint = str(params.get("fingerprint", "")).upper()
+    require(FINGERPRINT_RE.fullmatch(fingerprint), "Invalid fingerprint")
+    fingerprints, data = sanitize_key(params.get("key"))
+    require(fingerprints == [fingerprint], "The key doesn't match the PPA")
+    line = parse_line("deb [signed-by=%s] https://ppa.launchpadcontent.net/%s/%s/ubuntu %s main"
+                      % (key_path, params["owner"], params["name"], base))
+    os.makedirs(KEYRINGS_DIR, mode=0o755, exist_ok=True)
+    write_file(key_path, data)
+    add_source(ppa_id, line)
+
+
+def action_remove_ppa(params):
+    _, _, ppa_id, key_path = ppa_paths(params)
+    for extension in ["sources", "list"]:
+        remove_file(os.path.join(SOURCES_DIR, "%s.%s" % (ppa_id, extension)))
+    remove_file(key_path)
+
+
+def action_remove_repository(params):
+    """Removes an additional repository given by its one-line-style line (command line)."""
+    import repolib
+    line = parse_line(params.get("line"))
+    if os.path.exists(os.path.join(SOURCES_DIR, "additional-repositories.sources")):
+        removed = repolib.Source()
+        removed.load_from_data([line])
+        repositories = repolib.SourceFile(name="additional-repositories")
+        for source in repositories.sources:
+            if (source.types == removed.types and source.uris == removed.uris
+                    and source.suites == removed.suites and source.components == removed.components):
+                repositories.remove_source(source.ident)
+                return
+    path = os.path.join(SOURCES_DIR, "additional-repositories.list")
+    require(os.path.exists(path), "Repository not found")
+    with open(path, encoding="utf-8", errors="ignore") as f:
+        content = f.readlines()
+    for candidate in ["%s\n" % line, "# %s\n" % line]:
+        if candidate in content:
+            content.remove(candidate)
+            break
+    else:
+        raise HelperError("Repository not found")
+    if any("deb " in entry for entry in content):
+        write_file(path, "".join(content).encode())
+    else:
+        remove_file(path)
+
+
+def action_install_keys(params):
+    """Installs keys as globally trusted, or at the missing path named by a signed-by field."""
+    keys = params.get("keys")
+    require(isinstance(keys, list) and 0 < len(keys) <= 50, "Invalid key list")
+    planned = []
+    for key in keys:
+        require(isinstance(key, dict), "Invalid key")
+        destination = key.get("path")
+        if destination is not None:
+            require(isinstance(destination, str) and os.path.dirname(destination) in [KEYRINGS_DIR, TRUSTED_DIR]
+                    and KEY_FILE_RE.fullmatch(os.path.basename(destination)), "Invalid key path")
+            require(not os.path.lexists(destination), "This key file already exists")
+        fingerprints, data = sanitize_key(key.get("data"), armor=str(destination).endswith(".asc"))
+        if destination is None:
+            destination = os.path.join(TRUSTED_DIR, fingerprints[0] + ".gpg")
+        planned.append((destination, data))
+    for destination, data in planned:
+        os.makedirs(os.path.dirname(destination), mode=0o755, exist_ok=True)
+        write_file(destination, data)
+
+
+def action_remove_key(params):
+    """Removes a key from the trusted keyrings."""
+    fingerprint = str(params.get("fingerprint", "")).upper()
+    require(FINGERPRINT_RE.fullmatch(fingerprint), "Invalid fingerprint")
+    require(fingerprint not in system_fingerprints(), "This key is required by the system")
+    for path in glob.glob(os.path.join(TRUSTED_DIR, "*")):
+        if not os.path.isfile(path) or not KEY_FILE_RE.fullmatch(os.path.basename(path)):
+            continue
+        with gnupg_home() as gpg:
+            with open(path, "rb") as f:
+                gpg("--import", data=f.read(MAX_KEY))
+            found = primary_fingerprints(gpg("--with-colons", "--fingerprint", "--list-keys").stdout)
+            if fingerprint not in found:
+                continue
+            others = [f for f in found if f != fingerprint]
+            if others:
+                armor = ["--armor"] if path.endswith(".asc") else []
+                data = gpg(*armor, "--export", *others).stdout
+                require(data, "Could not rewrite %s" % path)
+                write_file(path, data)
+            else:
+                remove_file(path)
+
+
+def action_remove_duplicates(params):
+    def read_lines(path):
+        with open(path, encoding="utf-8", errors="ignore") as f:
+            content = f.read()
+        if not path.endswith(".sources"):
+            return [line.strip() for line in content.splitlines()]
+        lines = []
+        for stanza in re.split(r"\n\s*\n", content):
+            fields = {}
+            for line in stanza.splitlines():
+                if ":" in line and not line.startswith("#"):
+                    key, value = line.split(":", 1)
+                    fields[key.strip().lower()] = value.strip()
+            for repo_type in fields.get("types", "").split():
+                for uri in fields.get("uris", "").split():
+                    for suite in fields.get("suites", "").split():
+                        lines.append("%s %s %s %s" % (repo_type, uri, suite, fields.get("components", "")))
+        return lines
+
+    def normalize(line):
+        return " ".join(line.split())
+
+    known = set()
+    for path in glob.glob(SOURCES_DIR + "/official*.list") + glob.glob(SOURCES_DIR + "/official*.sources"):
+        known.update(normalize(line) for line in read_lines(path) if line and not line.startswith("#"))
+
+    found = False
+    for path in glob.glob("/etc/apt/sources.list") + sorted(glob.glob(SOURCES_DIR + "/*.list")):
+        if os.path.basename(path).startswith("official"):
+            continue
+        kept, duplicated = [], False
+        for line in read_lines(path):
+            # Blank lines and comments are never duplicates
+            if line and not line.startswith("#"):
+                if normalize(line) in known:
+                    duplicated = True
+                    continue
+                known.add(normalize(line))
+            kept.append(line)
+        if duplicated:
+            found = True
+            print("Found duplicates in %s, rewriting it." % path, file=sys.stderr)
+            if any(kept):
+                write_file(path, "".join(line + "\n" for line in kept).encode())
+            else:
+                remove_file(path)
+    return {"found": found}
+
+
+def action_clean_lists(params):
+    """Empties the downloaded package lists (MergeList problems)."""
+    for root, _, files in os.walk(LISTS_DIR):
+        for name in files:
+            if name != "lock":
+                remove_file(os.path.join(root, name))
+
+
+ACTIONS = {
+    "official": action_official,
+    "set-enabled": action_set_enabled,
+    "remove-source": action_remove_source,
+    "add-repository": action_add_repository,
+    "remove-repository": action_remove_repository,
+    "add-ppa": action_add_ppa,
+    "remove-ppa": action_remove_ppa,
+    "install-keys": action_install_keys,
+    "remove-key": action_remove_key,
+    "remove-duplicates": action_remove_duplicates,
+    "clean-lists": action_clean_lists,
+}
+
+
+def main():
+    os.environ.clear()
+    os.environ.update({"PATH": "/usr/sbin:/usr/bin:/sbin:/bin", "LC_ALL": "C.UTF-8", "HOME": "/root"})
+    os.umask(0o022)
+    try:
+        require(os.geteuid() == 0, "This helper must run as root")
+        require(len(sys.argv) == 2 and sys.argv[1] in ACTIONS, "Unknown action")
+        raw = sys.stdin.buffer.read(MAX_INPUT + 1)
+        require(len(raw) <= MAX_INPUT, "Input too large")
+        params = json.loads(raw or b"{}")
+        require(isinstance(params, dict), "Invalid parameters")
+        # Keep stdout for the result only
+        with contextlib.redirect_stdout(sys.stderr):
+            result = ACTIONS[sys.argv[1]](params) or {}
+    except Exception as error:
+        print(json.dumps({"error": str(error)}))
+        return 1
+    print(json.dumps(result))
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

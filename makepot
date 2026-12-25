@@ -1,0 +1,23 @@
+#!/bin/bash
+
+xgettext --language=Python --keyword=_ --keyword=N_ \
+    --from-code=UTF-8 \
+    --package-name="mythicos-sources" \
+    --copyright-holder="Studio Hastag" \
+    --msgid-bugs-address="contact@hastag.fr" \
+    --output=mythicos-sources.pot \
+    usr/lib/mythicos/mythicos-sources/mythicos-sources.py \
+    usr/lib/mythicos/mythicos-sources/ppa_browser.py \
+    usr/lib/mythicos/mythicos-sources/foreign_packages.py \
+    usr/bin/add-apt-repository
+
+xgettext --language=Glade --join-existing \
+    --from-code=UTF-8 \
+    --output=mythicos-sources.pot \
+    usr/lib/mythicos/mythicos-sources/mythicos-sources.ui
+
+
+# Update the existing translations with the new strings
+for po in po/mythicos-sources-*.po; do
+    msgmerge --update --no-fuzzy-matching --backup=none "$po" mythicos-sources.pot
+done

@@ -1,0 +1,506 @@
+# Persian translation for mythicos-sources.
+# Copyright (C) 2026 Studio Hastag
+# This file is distributed under the same license as the mythicos-sources package.
+msgid ""
+msgstr ""
+"Project-Id-Version: mythicos-sources 1.0.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-25 12:16+0000\n"
+"PO-Revision-Date: 2026-12-19 21:53+0100\n"
+"Last-Translator: Studio Hastag <contact@hastag.fr>\n"
+"Language-Team: Persian <contact@hastag.fr>\n"
+"Language: fa\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:85
+msgid "You are about to remove the following PPA:"
+msgstr "شما در شرف حذف PPA زیر هستید:"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:88
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:140
+#, python-format
+msgid " More info: %s"
+msgstr " اطلاعات بیشتر: %s"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:92
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:144
+msgid "Press Enter to continue or Ctrl+C to cancel"
+msgstr "برای ادامه Enter و برای لغو Ctrl+C را فشار دهید"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:96
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:148
+msgid "Unable to prompt for response.  Please run with -y"
+msgstr "درخواست پاسخ ممکن نیست.  لطفاً با -y اجرا کنید"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:100
+msgid "Cancelling..."
+msgstr "در حال لغو..."
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:103
+#, python-format
+msgid "Cannot get info about PPA: '%s'."
+msgstr "دریافت اطلاعات درباره PPA ممکن نیست: «%s»."
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:109
+#, python-format
+msgid "failed to remove PPA: '%s'"
+msgstr "حذف PPA ناموفق بود: «%s»"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:116
+#, python-format
+msgid "failed to remove repository: '%s'"
+msgstr "حذف مخزن ناموفق بود: «%s»"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:123
+msgid "Adding PPAs is not supported"
+msgstr "افزودن PPA پشتیبانی نمی‌شود"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:130
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:159
+#, python-format
+msgid "Cannot add PPA: '%s'."
+msgstr "افزودن PPA ممکن نیست: «%s»."
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:134
+msgid "Adding private PPAs is not supported currently"
+msgstr "افزودن PPAهای خصوصی در حال حاضر پشتیبانی نمی‌شود"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:137
+msgid "You are about to add the following PPA:"
+msgstr "شما در شرف افزودن PPA زیر هستید:"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:154
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:1045
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:1116
+msgid "Could not retrieve this key from the key server."
+msgstr "دریافت این کلید از کارساز کلید ممکن نشد."
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:165
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:1069
+msgid "Malformed input, repository not added."
+msgstr "ورودی نامعتبر است، مخزن افزوده نشد."
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:168
+msgid "Repository already exists."
+msgstr "مخزن از قبل وجود دارد."
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:288
+msgid "Connection timed out, check your connection or try again later."
+msgstr ""
+"مهلت اتصال به پایان رسید، اتصال خود را بررسی کنید یا بعداً دوباره تلاش کنید."
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:290
+msgid "Failed to establish a secure connection."
+msgstr "برقراری اتصال امن ناموفق بود."
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:292
+#, python-format
+msgid "Failed to download the PPA: %s."
+msgstr "دانلود PPA ناموفق بود: %s."
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:301
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:305
+msgid "No supported PPA of this name was found."
+msgstr "هیچ PPA پشتیبانی‌شده‌ای با این نام یافت نشد."
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:313
+#, python-format
+msgid "This PPA does not support %s"
+msgstr "این PPA از %s پشتیبانی نمی‌کند"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:381
+msgid ""
+"Unstable repositories publish packages which are not tested yet. Unless you "
+"are participating in beta-testing, you should not enable this repository. "
+"Are you sure you want to enable it?"
+msgstr ""
+"مخازن ناپایدار بسته‌هایی را منتشر می‌کنند که هنوز آزمایش نشده‌اند. مگر آنکه در "
+"آزمایش بتا شرکت می‌کنید، نباید این مخزن را فعال کنید. آیا مطمئن هستید که "
+"می‌خواهید آن را فعال کنید؟"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:536
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.ui:183
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.ui:192
+msgid "Software Sources"
+msgstr "منابع نرم‌افزار"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:556
+msgid "Backported packages"
+msgstr "بسته‌های بک‌پورت‌شده"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:558
+msgid "Unstable packages"
+msgstr "بسته‌های ناپایدار"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:658
+msgid "The change could not be applied."
+msgstr "اعمال تغییر ممکن نشد."
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:686
+msgid "Browse..."
+msgstr "مرور..."
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:690
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:729
+#: usr/lib/mythicos/mythicos-sources/foreign_packages.py:134
+msgid "Remove"
+msgstr "حذف"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:768
+msgid "There is no more residual configuration on the system."
+msgstr "دیگر هیچ پیکربندی باقی‌مانده‌ای روی سیستم وجود ندارد."
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:784
+msgid "The problem was fixed. Please reload the cache."
+msgstr "مشکل برطرف شد. لطفاً حافظه نهان را دوباره بارگذاری کنید."
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:792
+msgid "Duplicate entries were removed. Please reload the cache."
+msgstr "ورودی‌های تکراری حذف شدند. لطفاً حافظه نهان را دوباره بارگذاری کنید."
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:796
+msgid "No duplicate entries were found."
+msgstr "هیچ ورودی تکراری یافت نشد."
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:805
+msgid ""
+"Error with your APT configuration, you may have to reload the cache first."
+msgstr ""
+"پیکربندی APT شما خطا دارد، شاید لازم باشد ابتدا حافظه نهان را دوباره "
+"بارگذاری کنید."
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:920
+msgid "All missing keys were successfully added."
+msgstr "همه کلیدهای گمشده با موفقیت افزوده شدند."
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:922
+msgid "Not all missing keys could be found."
+msgstr "همه کلیدهای گمشده پیدا نشدند."
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:925
+msgid "Keys were added for the following repositories:"
+msgstr "برای مخازن زیر کلید افزوده شد:"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:929
+msgid "Keys are still missing for the following repositories:"
+msgstr "برای مخازن زیر هنوز کلید وجود ندارد:"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:930
+msgid ""
+"Add the remaining missing key(s) manually or remove the corresponding "
+"repositories or PPAs."
+msgstr ""
+"کلیدهای گمشده باقی‌مانده را به‌صورت دستی اضافه کنید یا مخازن یا PPAهای مربوط "
+"را حذف کنید."
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:938
+msgid "Please reload the cache."
+msgstr "لطفاً حافظه نهان را دوباره بارگذاری کنید."
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:943
+msgid "No missing keys were found."
+msgstr "هیچ کلید گمشده‌ای یافت نشد."
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:989
+msgid "Open.."
+msgstr "باز کردن..."
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:992
+msgid "Key files"
+msgstr "پرونده‌های کلید"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:997
+msgid "All files"
+msgstr "همه پرونده‌ها"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:1028
+msgid "No key could be imported from this file."
+msgstr "هیچ کلیدی از این پرونده وارد نشد."
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:1040
+msgid ""
+"Please enter the fingerprint of the public key you want to download from "
+"keyserver.ubuntu.com:"
+msgstr ""
+"لطفاً اثرانگشت کلید عمومی را که می‌خواهید از keyserver.ubuntu.com دانلود کنید "
+"وارد نمایید:"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:1050
+msgid "Are you sure you want to permanently remove the selected keys?"
+msgstr "آیا مطمئن هستید که می‌خواهید کلیدهای انتخاب‌شده را برای همیشه حذف کنید؟"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:1064
+msgid "Please enter the name of the repository you want to add:"
+msgstr "لطفاً نام مخزنی را که می‌خواهید اضافه کنید وارد نمایید:"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:1077
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:1112
+msgid "This repository is already configured, you cannot add it a second time."
+msgstr "این مخزن از قبل پیکربندی شده است، نمی‌توانید آن را بار دوم اضافه کنید."
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:1088
+msgid "Please enter the name or the URL of the PPA you want to add:"
+msgstr ""
+"لطفاً نام یا نشانی URL مربوط به PPA را که می‌خواهید اضافه کنید وارد نمایید:"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:1097
+msgid "The name of the PPA you entered isn't formatted correctly."
+msgstr "نام PPA واردشده قالب درستی ندارد."
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:1130
+msgid "Are you sure you want to permanently remove the selected repositories?"
+msgstr "آیا مطمئن هستید که می‌خواهید مخازن انتخاب‌شده را برای همیشه حذف کنید؟"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:1135
+msgid "Are you sure you want to permanently remove the selected PPAs?"
+msgstr "آیا مطمئن هستید که می‌خواهید PPAهای انتخاب‌شده را برای همیشه حذف کنید؟"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:1152
+msgid ""
+"The content of this PPA is not available. Please refresh the cache and try "
+"again."
+msgstr ""
+"محتوای این PPA در دسترس نیست. لطفاً حافظه نهان را تازه‌سازی کنید و دوباره تلاش "
+"کنید."
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:1175
+msgid "Information"
+msgstr "اطلاعات"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:1175
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:1180
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:1198
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:1212
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:1221
+#: usr/lib/mythicos/mythicos-sources/ppa_browser.py:165
+#: usr/lib/mythicos/mythicos-sources/foreign_packages.py:302
+msgid "OK"
+msgstr "تأیید"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:1178
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:1180
+msgid "Confirmation"
+msgstr "تأییدیه"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:1178
+msgid "No"
+msgstr "خیر"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:1178
+msgid "Yes"
+msgstr "بله"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:1180
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:1197
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:1220
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.ui:91
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.ui:659
+msgid "Cancel"
+msgstr "لغو"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:1212
+#: usr/lib/mythicos/mythicos-sources/ppa_browser.py:164
+#: usr/lib/mythicos/mythicos-sources/foreign_packages.py:301
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.ui:553
+msgid "Error"
+msgstr "خطا"
+
+#: usr/lib/mythicos/mythicos-sources/ppa_browser.py:61
+msgid "PPA"
+msgstr "PPA"
+
+#: usr/lib/mythicos/mythicos-sources/ppa_browser.py:100
+#, python-format
+msgid "version %s already installed"
+msgstr "نسخه %s از قبل نصب شده است"
+
+#: usr/lib/mythicos/mythicos-sources/ppa_browser.py:103
+msgid "already installed"
+msgstr "از قبل نصب شده"
+
+#: usr/lib/mythicos/mythicos-sources/ppa_browser.py:135
+msgid "Installing packages..."
+msgstr "در حال نصب بسته‌ها..."
+
+#: usr/lib/mythicos/mythicos-sources/foreign_packages.py:124
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.ui:8
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.ui:46
+msgid "Foreign packages"
+msgstr "بسته‌های خارجی"
+
+#: usr/lib/mythicos/mythicos-sources/foreign_packages.py:131
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.ui:96
+msgid "Downgrade"
+msgstr "تنزل نسخه"
+
+#: usr/lib/mythicos/mythicos-sources/foreign_packages.py:132
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.ui:55
+msgid ""
+"The version of the following packages doesn't match the one from the "
+"repositories:"
+msgstr "نسخه بسته‌های زیر با نسخه موجود در مخازن مطابقت ندارد:"
+
+#: usr/lib/mythicos/mythicos-sources/foreign_packages.py:135
+msgid ""
+"The packages below are installed on your computer but not present in the "
+"repositories:"
+msgstr "بسته‌های زیر روی رایانه شما نصب هستند اما در مخازن وجود ندارند:"
+
+#: usr/lib/mythicos/mythicos-sources/foreign_packages.py:140
+#: usr/lib/mythicos/mythicos-sources/foreign_packages.py:322
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.ui:86
+msgid "Select All"
+msgstr "انتخاب همه"
+
+#: usr/lib/mythicos/mythicos-sources/foreign_packages.py:158
+msgid "Package"
+msgstr "بسته"
+
+#: usr/lib/mythicos/mythicos-sources/foreign_packages.py:163
+msgid "Installed version"
+msgstr "نسخه نصب‌شده"
+
+#: usr/lib/mythicos/mythicos-sources/foreign_packages.py:169
+msgid "Repository version"
+msgstr "نسخه مخزن"
+
+#: usr/lib/mythicos/mythicos-sources/foreign_packages.py:263
+msgid "Downgrading packages..."
+msgstr "در حال تنزل نسخه بسته‌ها..."
+
+#: usr/lib/mythicos/mythicos-sources/foreign_packages.py:263
+msgid "Removing packages..."
+msgstr "در حال حذف بسته‌ها..."
+
+#: usr/lib/mythicos/mythicos-sources/foreign_packages.py:325
+msgid "Clear"
+msgstr "پاک کردن"
+
+#: usr/bin/add-apt-repository:19
+msgid "Error: must run as root"
+msgstr "خطا: باید با دسترسی root اجرا شود"
+
+#: usr/bin/add-apt-repository:23
+msgid "Error: need a repository as argument"
+msgstr "خطا: یک مخزن به‌عنوان آرگومان لازم است"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.ui:135
+msgid "Warning"
+msgstr "هشدار"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.ui:144
+msgid ""
+"Review the information below very carefully before validating the command."
+msgstr "پیش از تأیید فرمان، اطلاعات زیر را با دقت بسیار زیاد بررسی کنید."
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.ui:229
+msgid "Official Repositories"
+msgstr "مخازن رسمی"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.ui:237
+msgid "Optional Sources"
+msgstr "منابع اختیاری"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.ui:240
+msgid "Source code repositories"
+msgstr "مخازن کد منبع"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.ui:245
+msgid "Debug symbols"
+msgstr "نمادهای اشکال‌زدایی"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.ui:252
+msgid "Restore the default settings"
+msgstr "بازیابی تنظیمات پیش‌فرض"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.ui:265
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.ui:276
+msgid "PPAs"
+msgstr "PPAها"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.ui:285
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.ui:323
+msgid "Add"
+msgstr "افزودن"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.ui:303
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.ui:314
+msgid "Additional Repositories"
+msgstr "مخازن اضافی"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.ui:341
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.ui:352
+msgid "Authentication Keys"
+msgstr "کلیدهای احراز هویت"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.ui:364
+msgid "Import"
+msgstr "درون‌ریزی"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.ui:375
+msgid "Download"
+msgstr "دانلود"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.ui:395
+msgid "Maintenance"
+msgstr "نگهداری"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.ui:410
+msgid "Fix MergeList problems"
+msgstr "رفع مشکلات MergeList"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.ui:421
+msgid "Purge residual configuration"
+msgstr "پاک‌سازی پیکربندی باقی‌مانده"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.ui:432
+msgid "Remove duplicate entries"
+msgstr "حذف ورودی‌های تکراری"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.ui:443
+msgid "Add missing keys"
+msgstr "افزودن کلیدهای گمشده"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.ui:454
+msgid "Remove foreign packages"
+msgstr "حذف بسته‌های خارجی"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.ui:465
+msgid "Downgrade foreign packages"
+msgstr "تنزل نسخه بسته‌های خارجی"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.ui:512
+msgid "Click here to update the APT cache"
+msgstr "برای به‌روزرسانی حافظه نهان APT اینجا را کلیک کنید"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.ui:528
+msgid "Updating cache..."
+msgstr "در حال به‌روزرسانی حافظه نهان..."
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.ui:586
+msgid "PPA Packages"
+msgstr "بسته‌های PPA"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.ui:627
+msgid ""
+"This PPA provides the following packages. Please select the ones you want to "
+"install."
+msgstr ""
+"این PPA بسته‌های زیر را ارائه می‌دهد. لطفاً مواردی را که می‌خواهید نصب کنید "
+"انتخاب نمایید."
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.ui:664
+msgid "Install"
+msgstr "نصب"
+
+#~ msgid "Enabled"
+#~ msgstr "فعال"
+
+#~ msgid "Repository"
+#~ msgstr "مخزن"
+
+#~ msgid "Key"
+#~ msgstr "کلید"

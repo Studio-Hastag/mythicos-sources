@@ -1,0 +1,25 @@
+#!/usr/bin/make -f
+
+LOCALE_DIR = debian/mythicos-sources/usr/share/mythicos/locale
+
+%:
+	dh $@
+
+# Compile every po/mythicos-sources-<lang>.po into a .mo catalogue
+override_dh_auto_build:
+	@for po in po/mythicos-sources-*.po; do \
+		lang=$${po##*/mythicos-sources-}; lang=$${lang%.po}; \
+		mkdir -p build/locale/$$lang/LC_MESSAGES; \
+		msgfmt --check -o build/locale/$$lang/LC_MESSAGES/mythicos-sources.mo $$po || exit 1; \
+	done
+
+override_dh_auto_install:
+	mkdir -p $(LOCALE_DIR)
+	cp -a build/locale/. $(LOCALE_DIR)/
+
+override_dh_auto_clean:
+	rm -rf build
+
+override_dh_fixperms:
+	dh_fixperms
+	chmod 755 debian/mythicos-sources/usr/lib/mythicos/mythicos-sources/helper

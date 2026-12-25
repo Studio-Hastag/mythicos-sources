@@ -1,0 +1,25 @@
+#!/bin/sh
+# preinst script
+# see: dh_installdeb(1)
+
+set -e
+
+case "$1" in
+    install|upgrade)
+        if [ -L /usr/bin/mythicos-sources ]; then
+            echo "Removing symbolic link /usr/bin/mythicos-sources"
+            rm -f /usr/bin/mythicos-sources
+        fi
+        ;;
+    abort-upgrade)
+        ;;
+    *)
+        echo "preinst called with unknown argument \`$1'" >&2
+        exit 1
+        ;;
+esac
+
+#DEBHELPER#
+
+exit 0
+

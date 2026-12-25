@@ -1,0 +1,513 @@
+# Brazilian Portuguese translation for mythicos-sources.
+# Copyright (C) 2026 Studio Hastag
+# This file is distributed under the same license as the mythicos-sources package.
+msgid ""
+msgstr ""
+"Project-Id-Version: mythicos-sources 1.0.0\n"
+"Report-Msgid-Bugs-To: \n"
+"POT-Creation-Date: 2026-12-25 12:16+0000\n"
+"PO-Revision-Date: 2026-12-19 21:53+0100\n"
+"Last-Translator: Studio Hastag <contact@hastag.fr>\n"
+"Language-Team: Brazilian Portuguese <contact@hastag.fr>\n"
+"Language: pt_BR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:85
+msgid "You are about to remove the following PPA:"
+msgstr "Você está prestes a remover o seguinte PPA:"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:88
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:140
+#, python-format
+msgid " More info: %s"
+msgstr " Mais informações: %s"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:92
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:144
+msgid "Press Enter to continue or Ctrl+C to cancel"
+msgstr "Pressione Enter para continuar ou Ctrl+C para cancelar"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:96
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:148
+msgid "Unable to prompt for response.  Please run with -y"
+msgstr "Não foi possível solicitar uma resposta.  Execute com -y"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:100
+msgid "Cancelling..."
+msgstr "Cancelando..."
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:103
+#, python-format
+msgid "Cannot get info about PPA: '%s'."
+msgstr "Não foi possível obter informações sobre o PPA: '%s'."
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:109
+#, python-format
+msgid "failed to remove PPA: '%s'"
+msgstr "falha ao remover o PPA: '%s'"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:116
+#, python-format
+msgid "failed to remove repository: '%s'"
+msgstr "falha ao remover o repositório: '%s'"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:123
+msgid "Adding PPAs is not supported"
+msgstr "Não há suporte para adicionar PPAs"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:130
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:159
+#, python-format
+msgid "Cannot add PPA: '%s'."
+msgstr "Não foi possível adicionar o PPA: '%s'."
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:134
+msgid "Adding private PPAs is not supported currently"
+msgstr "Atualmente não há suporte para adicionar PPAs privados"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:137
+msgid "You are about to add the following PPA:"
+msgstr "Você está prestes a adicionar o seguinte PPA:"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:154
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:1045
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:1116
+msgid "Could not retrieve this key from the key server."
+msgstr "Não foi possível obter esta chave do servidor de chaves."
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:165
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:1069
+msgid "Malformed input, repository not added."
+msgstr "Entrada malformada, o repositório não foi adicionado."
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:168
+msgid "Repository already exists."
+msgstr "O repositório já existe."
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:288
+msgid "Connection timed out, check your connection or try again later."
+msgstr ""
+"Tempo de conexão esgotado, verifique sua conexão ou tente novamente mais "
+"tarde."
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:290
+msgid "Failed to establish a secure connection."
+msgstr "Falha ao estabelecer uma conexão segura."
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:292
+#, python-format
+msgid "Failed to download the PPA: %s."
+msgstr "Falha ao baixar o PPA: %s."
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:301
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:305
+msgid "No supported PPA of this name was found."
+msgstr "Nenhum PPA compatível com este nome foi encontrado."
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:313
+#, python-format
+msgid "This PPA does not support %s"
+msgstr "Este PPA não é compatível com %s"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:381
+msgid ""
+"Unstable repositories publish packages which are not tested yet. Unless you "
+"are participating in beta-testing, you should not enable this repository. "
+"Are you sure you want to enable it?"
+msgstr ""
+"Repositórios instáveis publicam pacotes que ainda não foram testados. A "
+"menos que você esteja participando de testes beta, não deve ativar este "
+"repositório. Tem certeza de que deseja ativá-lo?"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:536
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.ui:183
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.ui:192
+msgid "Software Sources"
+msgstr "Fontes de aplicativos"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:556
+msgid "Backported packages"
+msgstr "Pacotes de backport"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:558
+msgid "Unstable packages"
+msgstr "Pacotes instáveis"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:658
+msgid "The change could not be applied."
+msgstr "Não foi possível aplicar a alteração."
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:686
+msgid "Browse..."
+msgstr "Procurar..."
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:690
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:729
+#: usr/lib/mythicos/mythicos-sources/foreign_packages.py:134
+msgid "Remove"
+msgstr "Remover"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:768
+msgid "There is no more residual configuration on the system."
+msgstr "Não há mais configuração residual no sistema."
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:784
+msgid "The problem was fixed. Please reload the cache."
+msgstr "O problema foi corrigido. Recarregue o cache."
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:792
+msgid "Duplicate entries were removed. Please reload the cache."
+msgstr "As entradas duplicadas foram removidas. Recarregue o cache."
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:796
+msgid "No duplicate entries were found."
+msgstr "Nenhuma entrada duplicada foi encontrada."
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:805
+msgid ""
+"Error with your APT configuration, you may have to reload the cache first."
+msgstr ""
+"Erro na sua configuração do APT, talvez seja necessário recarregar o cache "
+"primeiro."
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:920
+msgid "All missing keys were successfully added."
+msgstr "Todas as chaves ausentes foram adicionadas com sucesso."
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:922
+msgid "Not all missing keys could be found."
+msgstr "Nem todas as chaves ausentes puderam ser encontradas."
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:925
+msgid "Keys were added for the following repositories:"
+msgstr "Chaves foram adicionadas para os seguintes repositórios:"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:929
+msgid "Keys are still missing for the following repositories:"
+msgstr "Ainda faltam chaves para os seguintes repositórios:"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:930
+msgid ""
+"Add the remaining missing key(s) manually or remove the corresponding "
+"repositories or PPAs."
+msgstr ""
+"Adicione manualmente as chaves ausentes restantes ou remova os repositórios "
+"ou PPAs correspondentes."
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:938
+msgid "Please reload the cache."
+msgstr "Recarregue o cache."
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:943
+msgid "No missing keys were found."
+msgstr "Nenhuma chave ausente foi encontrada."
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:989
+msgid "Open.."
+msgstr "Abrir..."
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:992
+msgid "Key files"
+msgstr "Arquivos de chave"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:997
+msgid "All files"
+msgstr "Todos os arquivos"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:1028
+msgid "No key could be imported from this file."
+msgstr "Nenhuma chave pôde ser importada deste arquivo."
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:1040
+msgid ""
+"Please enter the fingerprint of the public key you want to download from "
+"keyserver.ubuntu.com:"
+msgstr ""
+"Digite a impressão digital da chave pública que você deseja baixar de "
+"keyserver.ubuntu.com:"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:1050
+msgid "Are you sure you want to permanently remove the selected keys?"
+msgstr ""
+"Tem certeza de que deseja remover permanentemente as chaves selecionadas?"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:1064
+msgid "Please enter the name of the repository you want to add:"
+msgstr "Digite o nome do repositório que você deseja adicionar:"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:1077
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:1112
+msgid "This repository is already configured, you cannot add it a second time."
+msgstr ""
+"Este repositório já está configurado, você não pode adicioná-lo uma segunda "
+"vez."
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:1088
+msgid "Please enter the name or the URL of the PPA you want to add:"
+msgstr "Digite o nome ou a URL do PPA que você deseja adicionar:"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:1097
+msgid "The name of the PPA you entered isn't formatted correctly."
+msgstr "O nome do PPA digitado não está formatado corretamente."
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:1130
+msgid "Are you sure you want to permanently remove the selected repositories?"
+msgstr ""
+"Tem certeza de que deseja remover permanentemente os repositórios "
+"selecionados?"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:1135
+msgid "Are you sure you want to permanently remove the selected PPAs?"
+msgstr ""
+"Tem certeza de que deseja remover permanentemente os PPAs selecionados?"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:1152
+msgid ""
+"The content of this PPA is not available. Please refresh the cache and try "
+"again."
+msgstr ""
+"O conteúdo deste PPA não está disponível. Atualize o cache e tente novamente."
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:1175
+msgid "Information"
+msgstr "Informação"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:1175
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:1180
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:1198
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:1212
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:1221
+#: usr/lib/mythicos/mythicos-sources/ppa_browser.py:165
+#: usr/lib/mythicos/mythicos-sources/foreign_packages.py:302
+msgid "OK"
+msgstr "OK"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:1178
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:1180
+msgid "Confirmation"
+msgstr "Confirmação"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:1178
+msgid "No"
+msgstr "Não"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:1178
+msgid "Yes"
+msgstr "Sim"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:1180
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:1197
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:1220
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.ui:91
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.ui:659
+msgid "Cancel"
+msgstr "Cancelar"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.py:1212
+#: usr/lib/mythicos/mythicos-sources/ppa_browser.py:164
+#: usr/lib/mythicos/mythicos-sources/foreign_packages.py:301
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.ui:553
+msgid "Error"
+msgstr "Erro"
+
+#: usr/lib/mythicos/mythicos-sources/ppa_browser.py:61
+msgid "PPA"
+msgstr "PPA"
+
+#: usr/lib/mythicos/mythicos-sources/ppa_browser.py:100
+#, python-format
+msgid "version %s already installed"
+msgstr "a versão %s já está instalada"
+
+#: usr/lib/mythicos/mythicos-sources/ppa_browser.py:103
+msgid "already installed"
+msgstr "já instalado"
+
+#: usr/lib/mythicos/mythicos-sources/ppa_browser.py:135
+msgid "Installing packages..."
+msgstr "Instalando pacotes..."
+
+#: usr/lib/mythicos/mythicos-sources/foreign_packages.py:124
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.ui:8
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.ui:46
+msgid "Foreign packages"
+msgstr "Pacotes externos"
+
+#: usr/lib/mythicos/mythicos-sources/foreign_packages.py:131
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.ui:96
+msgid "Downgrade"
+msgstr "Fazer downgrade"
+
+#: usr/lib/mythicos/mythicos-sources/foreign_packages.py:132
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.ui:55
+msgid ""
+"The version of the following packages doesn't match the one from the "
+"repositories:"
+msgstr "A versão dos seguintes pacotes não corresponde à dos repositórios:"
+
+#: usr/lib/mythicos/mythicos-sources/foreign_packages.py:135
+msgid ""
+"The packages below are installed on your computer but not present in the "
+"repositories:"
+msgstr ""
+"Os pacotes abaixo estão instalados no seu computador, mas não estão "
+"presentes nos repositórios:"
+
+#: usr/lib/mythicos/mythicos-sources/foreign_packages.py:140
+#: usr/lib/mythicos/mythicos-sources/foreign_packages.py:322
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.ui:86
+msgid "Select All"
+msgstr "Selecionar tudo"
+
+#: usr/lib/mythicos/mythicos-sources/foreign_packages.py:158
+msgid "Package"
+msgstr "Pacote"
+
+#: usr/lib/mythicos/mythicos-sources/foreign_packages.py:163
+msgid "Installed version"
+msgstr "Versão instalada"
+
+#: usr/lib/mythicos/mythicos-sources/foreign_packages.py:169
+msgid "Repository version"
+msgstr "Versão do repositório"
+
+#: usr/lib/mythicos/mythicos-sources/foreign_packages.py:263
+msgid "Downgrading packages..."
+msgstr "Fazendo downgrade dos pacotes..."
+
+#: usr/lib/mythicos/mythicos-sources/foreign_packages.py:263
+msgid "Removing packages..."
+msgstr "Removendo pacotes..."
+
+#: usr/lib/mythicos/mythicos-sources/foreign_packages.py:325
+msgid "Clear"
+msgstr "Limpar"
+
+#: usr/bin/add-apt-repository:19
+msgid "Error: must run as root"
+msgstr "Erro: é necessário executar como root"
+
+#: usr/bin/add-apt-repository:23
+msgid "Error: need a repository as argument"
+msgstr "Erro: é necessário um repositório como argumento"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.ui:135
+msgid "Warning"
+msgstr "Aviso"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.ui:144
+msgid ""
+"Review the information below very carefully before validating the command."
+msgstr ""
+"Revise com muita atenção as informações abaixo antes de validar o comando."
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.ui:229
+msgid "Official Repositories"
+msgstr "Repositórios oficiais"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.ui:237
+msgid "Optional Sources"
+msgstr "Fontes opcionais"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.ui:240
+msgid "Source code repositories"
+msgstr "Repositórios de código-fonte"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.ui:245
+msgid "Debug symbols"
+msgstr "Símbolos de depuração"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.ui:252
+msgid "Restore the default settings"
+msgstr "Restaurar as configurações padrão"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.ui:265
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.ui:276
+msgid "PPAs"
+msgstr "PPAs"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.ui:285
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.ui:323
+msgid "Add"
+msgstr "Adicionar"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.ui:303
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.ui:314
+msgid "Additional Repositories"
+msgstr "Repositórios adicionais"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.ui:341
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.ui:352
+msgid "Authentication Keys"
+msgstr "Chaves de autenticação"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.ui:364
+msgid "Import"
+msgstr "Importar"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.ui:375
+msgid "Download"
+msgstr "Baixar"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.ui:395
+msgid "Maintenance"
+msgstr "Manutenção"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.ui:410
+msgid "Fix MergeList problems"
+msgstr "Corrigir problemas de MergeList"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.ui:421
+msgid "Purge residual configuration"
+msgstr "Limpar a configuração residual"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.ui:432
+msgid "Remove duplicate entries"
+msgstr "Remover entradas duplicadas"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.ui:443
+msgid "Add missing keys"
+msgstr "Adicionar chaves ausentes"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.ui:454
+msgid "Remove foreign packages"
+msgstr "Remover pacotes externos"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.ui:465
+msgid "Downgrade foreign packages"
+msgstr "Fazer downgrade de pacotes externos"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.ui:512
+msgid "Click here to update the APT cache"
+msgstr "Clique aqui para atualizar o cache do APT"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.ui:528
+msgid "Updating cache..."
+msgstr "Atualizando o cache..."
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.ui:586
+msgid "PPA Packages"
+msgstr "Pacotes do PPA"
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.ui:627
+msgid ""
+"This PPA provides the following packages. Please select the ones you want to "
+"install."
+msgstr ""
+"Este PPA fornece os seguintes pacotes. Selecione os que você deseja instalar."
+
+#: usr/lib/mythicos/mythicos-sources/mythicos-sources.ui:664
+msgid "Install"
+msgstr "Instalar"
+
+#~ msgid "Enabled"
+#~ msgstr "Ativado"
+
+#~ msgid "Repository"
+#~ msgstr "Repositório"
+
+#~ msgid "Key"
+#~ msgstr "Chave"
